@@ -74,7 +74,7 @@ const Rich = ({ text }) => {
 }
 
 // Đề chuẩn: mỗi vị trí câu 1..50 bốc ngẫu nhiên 1 trong 9 đề -> đúng cấu trúc đề thật
-// Đề 1–8 có đủ 50 vị trí; 14 câu của Đề 252 được gắn vào các vị trí cùng chương để bốc chung như một đề bình thường
+// Đề 1–8 có đủ 50 vị trí; câu của Đề HK251 và Đề 252 được gắn vào các vị trí cùng chương để bốc chung như một đề bình thường
 const STANDARD_EXAMS = [1, 2, 3, 4, 5, 6, 7, 8]
 const BANK_SIZE = bank.length
 const POS_CHAPTER = {}
@@ -353,7 +353,7 @@ export default function MockExam261({ onBack }) {
   // ====== MÀN HÌNH CÀI ĐẶT ======
   if (view === "setup") {
     const modes = [
-      { id: "standard", icon: "🎀", title: "Đề chuẩn", sub: "50 câu · 90 phút", desc: "Mỗi vị trí câu bốc ngẫu nhiên 1 trong 9 đề (gồm cả Đề 252), đúng cấu trúc đề thật (đủ 11 chương)." },
+      { id: "standard", icon: "🎀", title: "Đề chuẩn", sub: "50 câu · 90 phút", desc: "Mỗi vị trí câu bốc ngẫu nhiên 1 trong 10 đề (gồm cả Đề HK251 và Đề 252), đúng cấu trúc đề thật (đủ 11 chương)." },
       { id: "custom", icon: "🪄", title: "Đề tự chọn", sub: "Chọn chương & số câu", desc: "Ôn trọng tâm những chương cậu còn yếu, số câu chia đều theo chương." },
       { id: "all", icon: "💎", title: `Đại chiến ${BANK_SIZE} câu`, sub: "Toàn bộ ngân hàng", desc: `Cả ${BANK_SIZE} câu xáo trộn, không giới hạn thời gian, làm dở lúc nào cũng tiếp được.` },
     ]
@@ -383,12 +383,12 @@ export default function MockExam261({ onBack }) {
           <p className="me-eyebrow">Hệ điều hành · CO2017 · HK261</p>
           <h1 className="me-hero-title">Mock Exam tự động</h1>
           <p className="me-hero-sub">
-            Ngân hàng {BANK_SIZE} câu gộp từ 8 đề thi thử và Đề 252 (những câu chưa có trong đề thi các năm trước). Mỗi lần bấm là một đề mới: thứ tự câu và đáp án đều được xáo lại, nộp bài là có điểm ngay kèm lời giải.
+            Ngân hàng {BANK_SIZE} câu gộp từ 8 đề thi thử, Đề HK251 và Đề 252 (những câu chưa có trong đề thi các năm trước). Mỗi lần bấm là một đề mới: thứ tự câu và đáp án đều được xáo lại, nộp bài là có điểm ngay kèm lời giải.
           </p>
           <div className="me-stats">
             <div><b>{BANK_SIZE}</b><span>câu hỏi</span></div>
             <div><b>11</b><span>chương</span></div>
-            <div><b>9</b><span>đề gốc</span></div>
+            <div><b>10</b><span>đề gốc</span></div>
           </div>
           <span className="me-hero-bubble me-hb1" aria-hidden="true" />
           <span className="me-hero-bubble me-hb2" aria-hidden="true" />

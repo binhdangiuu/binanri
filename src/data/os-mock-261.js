@@ -1,4 +1,4 @@
-// 414 câu: 8 đề thi thử cuối kì HK261 (Đề 1–8, mỗi đề 50 câu) + Đề 252 (14 câu dựng lại từ giấy nháp đề thật) môn Hệ điều hành (CO2017)
+// 478 câu: 8 đề thi thử cuối kì HK261 (Đề 1–8, mỗi đề 50 câu) + Đề HK251 (64 câu) + Đề 252 (14 câu) môn Hệ điều hành (CO2017)
 // Mỗi câu: exam (đề số), no (câu số trong đề), chapter, level, question, code?, table?, ask?, options[4], answer, explanation
 const osMock261 = [
   {
@@ -6900,6 +6900,1172 @@ const osMock261 = [
     ],
     "answer": "B",
     "explanation": "Service order: 60 → 45 → 20 → 95 → 120 → 150 → 180 → total = 200 cylinders."
+  },
+  {
+    "id": "E251-Q1",
+    "exam": 251,
+    "no": 1,
+    "chapter": "1",
+    "level": "Comprehension",
+    "question": "Which of the following is not a main goal of an operating system?",
+    "options": [
+      "Using the computer hardware efficiently",
+      "Providing a user-friendly interface",
+      "Preventing unauthorized access to the system",
+      "Executing user programs"
+    ],
+    "answer": "C",
+    "explanation": "Security is an important OS function but not one of its core goals. The main goals are managing resources, executing programs and providing a convenient environment for users."
+  },
+  {
+    "id": "E251-Q2",
+    "exam": 251,
+    "no": 2,
+    "chapter": "1",
+    "level": "Recall",
+    "question": "What is the main role of a device controller?",
+    "options": [
+      "Communicating directly with the CPU",
+      "Defining the logical interaction between a device and the computer",
+      "Managing the operating system's memory",
+      "Performing I/O operations independently"
+    ],
+    "answer": "D",
+    "explanation": "The device controller manages and performs I/O at the hardware level, so it can work in parallel with, and independently of, the CPU."
+  },
+  {
+    "id": "E251-Q3",
+    "exam": 251,
+    "no": 3,
+    "chapter": "1",
+    "level": "Comprehension",
+    "question": "What is the benefit of the CPU and I/O devices executing concurrently?",
+    "options": [
+      "It increases overall system performance",
+      "It reduces the need for device drivers",
+      "It simplifies operating-system design",
+      "It lets the CPU focus on other tasks"
+    ],
+    "answer": "A",
+    "explanation": "When the CPU and I/O work in parallel, resources are used more efficiently, increasing throughput and overall performance."
+  },
+  {
+    "id": "E251-Q4",
+    "exam": 251,
+    "no": 4,
+    "chapter": "1",
+    "level": "Comprehension",
+    "question": "What is the main disadvantage of blocking I/O?",
+    "options": [
+      "Low CPU utilization",
+      "High memory usage",
+      "Higher system cost",
+      "Complex device-driver implementation"
+    ],
+    "answer": "A",
+    "explanation": "With blocking I/O the process must wait for the I/O operation to finish, so the CPU may sit idle and its utilization drops."
+  },
+  {
+    "id": "E251-Q5",
+    "exam": 251,
+    "no": 5,
+    "chapter": "1",
+    "level": "Comprehension",
+    "question": "In a multitasking environment, tasks are switched mainly based on what?",
+    "options": [
+      "A fixed, predefined time interval",
+      "User interaction and task priority",
+      "The need to maximize CPU usage",
+      "The available network bandwidth"
+    ],
+    "answer": "A",
+    "explanation": "In a time-sharing (multitasking) environment the CPU switches between tasks using fixed time slices (time quantum)."
+  },
+  {
+    "id": "E251-Q6",
+    "exam": 251,
+    "no": 6,
+    "chapter": "1",
+    "level": "Recall",
+    "question": "Which of the following can only be performed in kernel mode?",
+    "options": [
+      "Arithmetic computation",
+      "Direct access to hardware devices",
+      "Running user applications",
+      "None of the above"
+    ],
+    "answer": "B",
+    "explanation": "Direct hardware access is a privilege of kernel mode, which keeps the system safe and secure."
+  },
+  {
+    "id": "E251-Q7",
+    "exam": 251,
+    "no": 7,
+    "chapter": "2",
+    "level": "Recall",
+    "question": "In which mode does the operating system execute system calls?",
+    "options": [
+      "User mode",
+      "Kernel mode",
+      "Application mode",
+      "Supervisor mode"
+    ],
+    "answer": "B",
+    "explanation": "When a process makes a system call, the CPU switches from user mode to kernel mode so the OS can perform the service."
+  },
+  {
+    "id": "E251-Q8",
+    "exam": 251,
+    "no": 8,
+    "chapter": "2",
+    "level": "Comprehension",
+    "question": "In which case are system-call parameters usually passed on the stack?",
+    "options": [
+      "When the parameters are few and of fixed size",
+      "When the parameters are large or their number varies",
+      "When no parameters are needed",
+      "When the system call is invoked by an interrupt"
+    ],
+    "answer": "B",
+    "explanation": "The stack is suitable when the number or size of the parameters varies."
+  },
+  {
+    "id": "E251-Q9",
+    "exam": 251,
+    "no": 9,
+    "chapter": "2",
+    "level": "Comprehension",
+    "question": "What is the main benefit of a layered OS structure?",
+    "options": [
+      "High performance thanks to direct hardware access",
+      "It is simpler to implement than every other structure",
+      "Easy to maintain and extend by changing individual layers",
+      "It needs fewer resources than a monolithic kernel"
+    ],
+    "answer": "C",
+    "explanation": "A layered structure makes the OS easier to test, maintain and extend because each layer has an independent function."
+  },
+  {
+    "id": "E251-Q10",
+    "exam": 251,
+    "no": 10,
+    "chapter": "2",
+    "level": "Comprehension",
+    "question": "Which OS structure is most suitable for an environment that needs high modularity and easy extension?",
+    "options": [
+      "Monolithic kernel",
+      "Microkernel",
+      "Layered OS",
+      "Client-server architecture"
+    ],
+    "answer": "B",
+    "explanation": "A microkernel moves many services out of the kernel, making the system highly modular and easier to extend."
+  },
+  {
+    "id": "E251-Q11",
+    "exam": 251,
+    "no": 11,
+    "chapter": "2",
+    "level": "Comprehension",
+    "question": "What is a common drawback of a monolithic kernel?",
+    "options": [
+      "High performance thanks to tight integration of services",
+      "Hard to maintain or extend because it lacks modularity",
+      "A clear separation between user space and kernel space",
+      "It needs many user processes for each system call"
+    ],
+    "answer": "B",
+    "explanation": "A monolithic kernel integrates almost every service into the kernel, so low modularity makes it harder to maintain, extend and debug."
+  },
+  {
+    "id": "E251-Q12",
+    "exam": 251,
+    "no": 12,
+    "chapter": "3",
+    "level": "Recall",
+    "question": "Which of the following is not part of the PCB (Process Control Block)?",
+    "options": [
+      "Process state",
+      "CPU registers",
+      "Memory-management information",
+      "System-call parameters"
+    ],
+    "answer": "D",
+    "explanation": "The PCB stores process-management information such as state, CPU registers, scheduling and memory-management data; system-call parameters are not a standard part of the PCB."
+  },
+  {
+    "id": "E251-Q13",
+    "exam": 251,
+    "no": 13,
+    "chapter": "3",
+    "level": "Recall",
+    "question": "What does the Ready state of a process mean?",
+    "options": [
+      "The process is waiting for an I/O operation to finish",
+      "The process is executing on the CPU",
+      "The process is waiting to be given the CPU",
+      "The process has terminated"
+    ],
+    "answer": "C",
+    "explanation": "Ready means the process can run but is waiting for the CPU to be allocated."
+  },
+  {
+    "id": "E251-Q14",
+    "exam": 251,
+    "no": 14,
+    "chapter": "3",
+    "level": "Comprehension",
+    "question": "A running process is interrupted and moves to the Ready state. What is the usual cause?",
+    "options": [
+      "It requested I/O",
+      "It finished executing",
+      "Its time quantum expired or a timer interrupt occurred",
+      "It made a system call to terminate"
+    ],
+    "answer": "C",
+    "explanation": "In preemptive systems a timer interrupt takes the CPU away from the process and moves it from Running back to Ready."
+  },
+  {
+    "id": "E251-Q15",
+    "exam": 251,
+    "no": 15,
+    "chapter": "3",
+    "level": "Comprehension",
+    "question": "What happens if a process calls fork() several times in a loop?",
+    "options": [
+      "The process terminates after the first fork",
+      "The process creates a tree of child processes rooted at the original process",
+      "Only the last child process keeps running",
+      "The parent keeps running and every child is killed"
+    ],
+    "answer": "B",
+    "explanation": "Each fork() creates a new process, and the children keep forking too, forming a process tree."
+  },
+  {
+    "id": "E251-Q16",
+    "exam": 251,
+    "no": 16,
+    "chapter": "3",
+    "level": "Application",
+    "question": "Consider the following code:",
+    "code": "#include <stdio.h>\n#include <unistd.h>\n\nint main() {\n    int x = 0, y = 4;\n    int pid = fork();\n    if (pid == 0) {\n        x += y;\n        printf(\"Child process: %d; \", x);\n        return 0;\n    } else if (pid > 0) {\n        x += y * 2;\n        printf(\"Parent process: %d; \", x);\n    }\n    return 0;\n}",
+    "ask": "Which output is possible?",
+    "options": [
+      "Parent process: 8; Child process: 4;",
+      "Child process: 4; Parent process: 12;",
+      "Parent process: 8; Child process: 12;",
+      "None of the above"
+    ],
+    "answer": "A",
+    "explanation": "After fork() parent and child have separate memory: xchild = 0 + 4 = 4 and xparent = 0 + 4 × 2 = 8. The printing order may vary, but the values are always 4 and 8."
+  },
+  {
+    "id": "E251-Q17",
+    "exam": 251,
+    "no": 17,
+    "chapter": "3",
+    "level": "Recall",
+    "question": "Which process takes over orphan processes in Unix/Linux?",
+    "options": [
+      "The shell",
+      "init (or systemd)",
+      "The kernel",
+      "The orphan's parent process"
+    ],
+    "answer": "B",
+    "explanation": "When the parent terminates, the orphan is adopted by init/systemd, which manages it from then on."
+  },
+  {
+    "id": "E251-Q18",
+    "exam": 251,
+    "no": 18,
+    "chapter": "3",
+    "level": "Comprehension",
+    "question": "Which IPC mechanism usually has lower overhead when transferring large amounts of data?",
+    "options": [
+      "Shared memory",
+      "Message passing",
+      "Signal",
+      "Pipes"
+    ],
+    "answer": "A",
+    "explanation": "Shared memory lets processes access a common memory region directly, which is more efficient for large data."
+  },
+  {
+    "id": "E251-Q19",
+    "exam": 251,
+    "no": 19,
+    "chapter": "3",
+    "level": "Comprehension",
+    "question": "When is message passing usually preferred over shared memory?",
+    "options": [
+      "When the processes run on different machines in a distributed system",
+      "When large data must be transferred at high speed",
+      "When processes need to read/write at the same time",
+      "When processes are in the same address space"
+    ],
+    "answer": "A",
+    "explanation": "Message passing suits distributed systems because it does not require shared memory between machines."
+  },
+  {
+    "id": "E251-Q20",
+    "exam": 251,
+    "no": 20,
+    "chapter": "5",
+    "level": "Comprehension",
+    "question": "Which scheduling algorithm gives the optimal turnaround time if all processes arrive at the same time?",
+    "options": [
+      "FCFS",
+      "Round Robin",
+      "Shortest Job First",
+      "Priority Scheduling"
+    ],
+    "answer": "C",
+    "explanation": "SJF minimizes the average waiting time and turnaround time when the burst times are known in advance."
+  },
+  {
+    "id": "E251-Q21",
+    "exam": 251,
+    "no": 21,
+    "chapter": "5",
+    "level": "Comprehension",
+    "question": "What is a disadvantage of Priority Scheduling compared with Round Robin?",
+    "options": [
+      "Higher response time for every process",
+      "Low-priority processes may starve",
+      "Higher context-switching overhead",
+      "Longer turnaround time for short processes"
+    ],
+    "answer": "B",
+    "explanation": "Priority scheduling can starve low-priority processes if higher-priority processes keep arriving."
+  },
+  {
+    "id": "E251-Q22",
+    "exam": 251,
+    "no": 22,
+    "chapter": "5",
+    "level": "Application",
+    "question": "Use this data for the next questions:",
+    "table": {
+      "head": [
+        "Process",
+        "Arrival Time",
+        "CPU Burst"
+      ],
+      "rows": [
+        [
+          "P1",
+          "0",
+          "9"
+        ],
+        [
+          "P2",
+          "1",
+          "4"
+        ],
+        [
+          "P3",
+          "2",
+          "2"
+        ],
+        [
+          "P4",
+          "4",
+          "5"
+        ]
+      ]
+    },
+    "ask": "Compute the average waiting time with Round Robin (q = 3).",
+    "options": [
+      "8.25",
+      "8.5",
+      "10.25",
+      "Another value"
+    ],
+    "answer": "B",
+    "explanation": "Gantt: P1[0–3] | P2[3–6] | P3[6–8] | P1[8–11] | P4[11–14] | P2[14–15] | P1[15–18] | P4[18–20]. Waiting: P1 = 9, P2 = 10, P3 = 4, P4 = 11 → 34 / 4 = 8.5."
+  },
+  {
+    "id": "E251-Q23",
+    "exam": 251,
+    "no": 23,
+    "chapter": "5",
+    "level": "Application",
+    "question": "Same data as the previous question. With SJF (non-preemptive), which process has the longest waiting time?",
+    "options": [
+      "P1",
+      "P2",
+      "P3",
+      "P4"
+    ],
+    "answer": "D",
+    "explanation": "Order: P1[0–9] → P3[9–11] → P2[11–15] → P4[15–20]. Waiting: P1 = 0, P2 = 10, P3 = 7, P4 = 11."
+  },
+  {
+    "id": "E251-Q24",
+    "exam": 251,
+    "no": 24,
+    "chapter": "5",
+    "level": "Advanced application",
+    "question": "Same data. Comparing RR (q = 3), SJF and SRTF, which algorithm gives the smallest average turnaround time?",
+    "options": [
+      "Round Robin",
+      "SJF",
+      "SRTF",
+      "None of the above"
+    ],
+    "answer": "C",
+    "explanation": "Average turnaround: RR = 13.5, SJF = 12, SRTF = 9 (completion P3 = 4, P2 = 7, P4 = 12, P1 = 20)."
+  },
+  {
+    "id": "E251-Q25",
+    "exam": 251,
+    "no": 25,
+    "chapter": "5",
+    "level": "Advanced application",
+    "question": "Consider the processes below (a smaller priority value means higher priority):",
+    "table": {
+      "head": [
+        "Process",
+        "Arrival Time",
+        "Burst Time",
+        "Priority"
+      ],
+      "rows": [
+        [
+          "P0",
+          "0",
+          "8",
+          "4"
+        ],
+        [
+          "P1",
+          "2",
+          "2",
+          "2"
+        ],
+        [
+          "P2",
+          "4",
+          "4",
+          "2"
+        ],
+        [
+          "P3",
+          "5",
+          "1",
+          "1"
+        ],
+        [
+          "P4",
+          "6",
+          "3",
+          "1"
+        ]
+      ]
+    },
+    "ask": "Compare the average waiting time of Priority Preemptive and Priority Non-preemptive. Which statement is correct?",
+    "options": [
+      "Priority Preemptive gives a smaller average waiting time",
+      "Priority Non-preemptive gives a smaller average waiting time",
+      "Both give the same average waiting time",
+      "It cannot be determined from the data"
+    ],
+    "answer": "A",
+    "explanation": "Preemptive: waiting P0 = 10, P1 = 0, P2 = 4, P3 = 0, P4 = 0 → 2.8. Non-preemptive (P0 → P3 → P4 → P1 → P2): 0, 10, 10, 3, 3 → 5.2."
+  },
+  {
+    "id": "E251-Q26",
+    "exam": 251,
+    "no": 26,
+    "chapter": "5",
+    "level": "Advanced application",
+    "question": "The CPU scheduler uses Shortest Remaining Time First (SRTF). Compute the average turnaround time of these processes:",
+    "table": {
+      "head": [
+        "Process",
+        "Arrival Time",
+        "Burst Time"
+      ],
+      "rows": [
+        [
+          "P0",
+          "1",
+          "10"
+        ],
+        [
+          "P1",
+          "2",
+          "4"
+        ],
+        [
+          "P2",
+          "3",
+          "1"
+        ],
+        [
+          "P3",
+          "4",
+          "6"
+        ],
+        [
+          "P4",
+          "6",
+          "2"
+        ]
+      ]
+    },
+    "options": [
+      "4.6",
+      "6.4",
+      "8.6",
+      "Another value"
+    ],
+    "answer": "C",
+    "explanation": "Completion: P2 = 4, P1 = 7, P4 = 9, P3 = 15, P0 = 24. Turnaround: P0 = 23, P1 = 5, P2 = 1, P3 = 11, P4 = 3 → 43 / 5 = 8.6."
+  },
+  {
+    "id": "E251-Q27",
+    "exam": 251,
+    "no": 27,
+    "chapter": "5",
+    "level": "Comprehension",
+    "question": "In Multi-Level Queue (MLQ) scheduling, processes are assigned to queues based on:",
+    "options": [
+      "Their priority",
+      "Their waiting time",
+      "The type of work the process does",
+      "All of the above"
+    ],
+    "answer": "C",
+    "explanation": "MLQ usually classifies processes by type of work: interactive, batch, system processes, foreground/background."
+  },
+  {
+    "id": "E251-Q28",
+    "exam": 251,
+    "no": 28,
+    "chapter": "5",
+    "level": "Comprehension",
+    "question": "In a Multi-Level Feedback Queue (MLFQ), a process is moved up to a higher-priority queue when:",
+    "options": [
+      "It has been waiting for a long time",
+      "It has a short burst time",
+      "It has a short waiting time",
+      "It has already run at the highest level"
+    ],
+    "answer": "A",
+    "explanation": "MLFQ uses aging to raise the priority of a process that has waited too long, avoiding starvation."
+  },
+  {
+    "id": "E251-Q29",
+    "exam": 251,
+    "no": 29,
+    "chapter": "6",
+    "level": "Recall",
+    "question": "Which statement about Test-and-Set is correct?",
+    "options": [
+      "It swaps the values of two registers",
+      "It gives priority to high-priority threads",
+      "It is only effective on single-core systems",
+      "It reads and updates shared data atomically"
+    ],
+    "answer": "D",
+    "explanation": "Test-and-Set is an atomic instruction that checks and updates a lock to guarantee mutual exclusion."
+  },
+  {
+    "id": "E251-Q30",
+    "exam": 251,
+    "no": 30,
+    "chapter": "7",
+    "level": "Comprehension",
+    "question": "In the Dining Philosophers problem, deadlock can occur when:",
+    "options": [
+      "Only one philosopher eats at a time",
+      "Each philosopher waits until both chopsticks are free before taking them",
+      "A philosopher always takes whichever chopstick is available first",
+      "All philosophers pick up their left chopstick at the same time"
+    ],
+    "answer": "D",
+    "explanation": "If every philosopher holds one chopstick and waits for the other, a circular wait arises and leads to deadlock."
+  },
+  {
+    "id": "E251-Q31",
+    "exam": 251,
+    "no": 31,
+    "chapter": "6",
+    "level": "Comprehension",
+    "question": "When Test-and-Set is used for mutual exclusion, which problem can occur?",
+    "options": [
+      "Low CPU utilization",
+      "Starvation",
+      "Race condition",
+      "Memory fragmentation"
+    ],
+    "answer": "B",
+    "explanation": "Test-and-Set uses busy waiting and does not guarantee fairness, so starvation can occur."
+  },
+  {
+    "id": "E251-Q32",
+    "exam": 251,
+    "no": 32,
+    "chapter": "6",
+    "level": "Application",
+    "question": "A counting semaphore is initialized to 5. What happens when exactly 5 processes call wait()?",
+    "options": [
+      "All processes enter the critical section",
+      "The fifth process is blocked",
+      "The semaphore becomes −1 and all are blocked",
+      "The semaphore resets itself to 5"
+    ],
+    "answer": "A",
+    "explanation": "The semaphore goes from 5 down to 0, so all 5 processes may continue."
+  },
+  {
+    "id": "E251-Q33",
+    "exam": 251,
+    "no": 33,
+    "chapter": "6",
+    "level": "Comprehension",
+    "question": "In a multiprocessor system, which statement about a spinlock is correct?",
+    "options": [
+      "It is efficient for long waits",
+      "It reduces context switching when the wait is short",
+      "It is only used on single-CPU systems",
+      "It lets the waiting process be suspended"
+    ],
+    "answer": "B",
+    "explanation": "A spinlock suits short waits because it avoids the cost of a context switch."
+  },
+  {
+    "id": "E251-Q34",
+    "exam": 251,
+    "no": 34,
+    "chapter": "6",
+    "level": "Recall",
+    "question": "Choose the correct statement about a binary semaphore:",
+    "options": [
+      "It can take any positive integer value",
+      "It lets several processes enter the critical section at once",
+      "It is used to signal several processes into the critical section at once",
+      "It is used to prevent race conditions"
+    ],
+    "answer": "D",
+    "explanation": "A binary semaphore works like a mutex to guarantee mutual exclusion and prevent race conditions."
+  },
+  {
+    "id": "E251-Q35",
+    "exam": 251,
+    "no": 35,
+    "chapter": "6",
+    "level": "Comprehension",
+    "question": "Choose the correct statement about semaphores in the Producer–Consumer model.",
+    "options": [
+      "The producer must wait for the consumer to finish before running",
+      "The consumer must wait until the producer has produced data before it can process it",
+      "Both producer and consumer always wait for a signal from the system",
+      "The producer must wait until the buffer is completely empty before running"
+    ],
+    "answer": "B",
+    "explanation": "The consumer cannot consume data if the producer has not yet put any into the buffer."
+  },
+  {
+    "id": "E251-Q36",
+    "exam": 251,
+    "no": 36,
+    "chapter": "6",
+    "level": "Comprehension",
+    "question": "In which case is a semaphore appropriate?",
+    "options": [
+      "Ensuring only one process/thread is in the critical section",
+      "Letting a process/thread wait until it receives a signal",
+      "Triggering a process/thread to start a task in the critical section",
+      "Letting one process/thread control another"
+    ],
+    "answer": "B",
+    "explanation": "Semaphores are typically used for synchronization through the wait/signal mechanism between processes or threads."
+  },
+  {
+    "id": "E251-Q37",
+    "exam": 251,
+    "no": 37,
+    "chapter": "6",
+    "level": "Comprehension",
+    "question": "In which case is a mutex appropriate?",
+    "options": [
+      "Limiting the number of processes/threads accessing a shared resource",
+      "Ensuring that no two processes/threads modify shared data at the same time",
+      "Signaling when an event occurs",
+      "Reducing the number of processes/threads running concurrently"
+    ],
+    "answer": "B",
+    "explanation": "A mutex ensures mutual exclusion, preventing race conditions on shared data."
+  },
+  {
+    "id": "E251-Q38",
+    "exam": 251,
+    "no": 38,
+    "chapter": "6",
+    "level": "Comprehension",
+    "question": "Which statement about semaphores and mutexes is correct?",
+    "options": [
+      "A semaphore can be signaled by another thread, while a mutex must be unlocked by the thread that locked it",
+      "A semaphore guarantees mutual exclusion and a mutex does not",
+      "Semaphores and mutexes are both condition variables",
+      "A semaphore has no counter while a mutex does"
+    ],
+    "answer": "A",
+    "explanation": "A mutex has ownership, so the thread that locks it must unlock it; a semaphore has no such requirement."
+  },
+  {
+    "id": "E251-Q39",
+    "exam": 251,
+    "no": 39,
+    "chapter": "6",
+    "level": "Application",
+    "question": "Choose the correct sequence of operations when using a condition variable.",
+    "options": [
+      "lock(), wait(), unlock(), notify()",
+      "wait(), lock(), unlock(), notify()",
+      "lock(), notify(), unlock(), wait()",
+      "unlock(), wait(), lock(), notify()"
+    ],
+    "answer": "A",
+    "explanation": "With a condition variable a thread first locks the mutex, calls wait(), later unlocks, and another thread calls notify() to wake it."
+  },
+  {
+    "id": "E251-Q40",
+    "exam": 251,
+    "no": 40,
+    "chapter": "4",
+    "level": "Comprehension",
+    "question": "What is the main benefit of using threads within a process?",
+    "options": [
+      "Higher system reliability",
+      "Better performance by sharing resources and running concurrently",
+      "Less complex source code",
+      "All of the above"
+    ],
+    "answer": "B",
+    "explanation": "Threads allow concurrent execution and share resources more efficiently than separate processes."
+  },
+  {
+    "id": "E251-Q41",
+    "exam": 251,
+    "no": 41,
+    "chapter": "4",
+    "level": "Recall",
+    "question": "Kernel-level threads are managed and scheduled by:",
+    "options": [
+      "User space",
+      "The CPU",
+      "The kernel",
+      "The MMU"
+    ],
+    "answer": "C",
+    "explanation": "Kernel-level threads are managed and scheduled directly by the operating system."
+  },
+  {
+    "id": "E251-Q42",
+    "exam": 251,
+    "no": 42,
+    "chapter": "4",
+    "level": "Comprehension",
+    "question": "Which is the correct difference between user-level threads and kernel-level threads?",
+    "options": [
+      "User-level threads share resources, kernel-level threads do not",
+      "Kernel-level threads share resources, user-level threads do not",
+      "Neither can share resources",
+      "Both can share resources within the same process"
+    ],
+    "answer": "D",
+    "explanation": "Threads of the same process all share its code, data and resources."
+  },
+  {
+    "id": "E251-Q43",
+    "exam": 251,
+    "no": 43,
+    "chapter": "4",
+    "level": "Comprehension",
+    "question": "Which of the following is not a benefit of multithreading?",
+    "options": [
+      "Better performance",
+      "Simpler resource management",
+      "Better application stability",
+      "Higher overall system reliability"
+    ],
+    "answer": "D",
+    "explanation": "Multithreading does not directly increase the reliability of the whole system."
+  },
+  {
+    "id": "E251-Q44",
+    "exam": 251,
+    "no": 44,
+    "chapter": "3",
+    "level": "Comprehension",
+    "question": "When a process creates another process:",
+    "options": [
+      "Parent and child share the same memory space",
+      "The child has its own memory space and runs concurrently",
+      "The child cannot access any of the parent's resources",
+      "The child has full control over the parent's resources"
+    ],
+    "answer": "B",
+    "explanation": "The child has its own address space but may inherit some resources from the parent."
+  },
+  {
+    "id": "E251-Q45",
+    "exam": 251,
+    "no": 45,
+    "chapter": "3",
+    "level": "Recall",
+    "question": "Which mechanism is used to stop and later resume the execution of a process?",
+    "options": [
+      "Semaphore",
+      "Scheduling",
+      "Context switching",
+      "System call"
+    ],
+    "answer": "C",
+    "explanation": "A context switch saves the state of the old process and loads the state of the new one so execution can continue later."
+  },
+  {
+    "id": "E251-Q46",
+    "exam": 251,
+    "no": 46,
+    "chapter": "3",
+    "level": "Recall",
+    "question": "A process in the running state is:",
+    "options": [
+      "Waiting",
+      "Blocked",
+      "Waiting for I/O",
+      "Executing instructions on the CPU"
+    ],
+    "answer": "D",
+    "explanation": "Running means the process is currently using the CPU."
+  },
+  {
+    "id": "E251-Q47",
+    "exam": 251,
+    "no": 47,
+    "chapter": "3",
+    "level": "Recall",
+    "question": "Which mechanism is used to share data between processes?",
+    "options": [
+      "Shared memory",
+      "Message passing",
+      "Shared memory and message passing",
+      "Scheduling"
+    ],
+    "answer": "C",
+    "explanation": "IPC normally uses shared memory or message passing."
+  },
+  {
+    "id": "E251-Q48",
+    "exam": 251,
+    "no": 48,
+    "chapter": "4",
+    "level": "Application",
+    "question": "By Amdahl's law, if the serial portion is 1% and the number of cores is unlimited, the maximum speedup is:",
+    "options": [
+      "9",
+      "10",
+      "100",
+      "Another value"
+    ],
+    "answer": "C",
+    "explanation": "Smax = 1 / ((1 − P) + P/N). With serial part 1 − P = 0.01 and N → ∞, the limit is 1 / (0.01 + 0) = 100."
+  },
+  {
+    "id": "E251-Q49",
+    "exam": 251,
+    "no": 49,
+    "chapter": "3",
+    "level": "Recall",
+    "question": "In the shared-memory model, processes exchange information by:",
+    "options": [
+      "Using semaphores",
+      "Sending a message queue",
+      "Accessing a common shared memory region",
+      "Using sockets"
+    ],
+    "answer": "C",
+    "explanation": "Shared memory lets several processes access one common memory region."
+  },
+  {
+    "id": "E251-Q50",
+    "exam": 251,
+    "no": 50,
+    "chapter": "8",
+    "level": "Application",
+    "question": "In a paging system, a logical address has the form (p, d) with p = 12 bits and d = 10 bits. The maximum memory size the CPU supports is:",
+    "options": [
+      "2 MB",
+      "3 MB",
+      "4 MB",
+      "8 MB"
+    ],
+    "answer": "C",
+    "explanation": "The logical address has 12 + 10 = 22 bits. Maximum memory = 2^22 bytes = 2^2 × 2^20 bytes = 4 MB."
+  },
+  {
+    "id": "E251-Q51",
+    "exam": 251,
+    "no": 51,
+    "chapter": "8",
+    "level": "Application",
+    "question": "Given the segment table:",
+    "table": {
+      "head": [
+        "Segment",
+        "Base",
+        "Length"
+      ],
+      "rows": [
+        [
+          "0",
+          "100",
+          "100"
+        ],
+        [
+          "1",
+          "200",
+          "200"
+        ],
+        [
+          "2",
+          "500",
+          "100"
+        ],
+        [
+          "3",
+          "1400",
+          "500"
+        ],
+        [
+          "4",
+          "1950",
+          "100"
+        ]
+      ]
+    },
+    "ask": "The physical address of logical address (3, 400) is:",
+    "options": [
+      "600",
+      "1400",
+      "1800",
+      "Invalid"
+    ],
+    "answer": "C",
+    "explanation": "Segment 3: base = 1400, length = 500. Offset 400 < 500 is valid → physical = 1400 + 400 = 1800."
+  },
+  {
+    "id": "E251-Q52",
+    "exam": 251,
+    "no": 52,
+    "chapter": "9",
+    "level": "Advanced application",
+    "question": "Consider the page reference string 0, 1, 2, 3, 0, 1, 2, 3, … with 3 frames. Which statement is correct?",
+    "options": [
+      "LRU has the fewest page faults",
+      "FIFO and LRU have the same number of page faults",
+      "FIFO has the most page faults",
+      "FIFO, OPT and LRU have the same number of page faults"
+    ],
+    "answer": "B",
+    "explanation": "The string cycles through 4 pages with only 3 frames, so FIFO and LRU both evict the page that is needed next: every reference faults. FIFO and LRU are equal, and both are much worse than OPT."
+  },
+  {
+    "id": "E251-Q53",
+    "exam": 251,
+    "no": 53,
+    "chapter": "9",
+    "level": "Comprehension",
+    "question": "Which statement about the Working Set model is correct?",
+    "options": [
+      "The working set prevents memory locality",
+      "Shrinking the working set always reduces page faults",
+      "A large enough working set reduces the page-fault rate",
+      "Growing the working set keeps page faults under an upper bound"
+    ],
+    "answer": "C",
+    "explanation": "A large enough working set keeps the recently used pages in memory, reducing page faults."
+  },
+  {
+    "id": "E251-Q54",
+    "exam": 251,
+    "no": 54,
+    "chapter": "9",
+    "level": "Recall",
+    "question": "Which page-replacement algorithm uses information about \"recently used pages\"?",
+    "options": [
+      "OPT",
+      "FIFO",
+      "LRU",
+      "Random"
+    ],
+    "answer": "C",
+    "explanation": "LRU (Least Recently Used) replaces the page that has not been used for the longest time. Note: the original listed OPT twice (options a and d); option D was changed to Random."
+  },
+  {
+    "id": "E251-Q55",
+    "exam": 251,
+    "no": 55,
+    "chapter": "9",
+    "level": "Comprehension",
+    "question": "With paging and virtual memory, if there is no free frame the operating system will:",
+    "options": [
+      "Terminate the process immediately",
+      "Swap the whole process out",
+      "Perform page replacement",
+      "Report a page fault and then terminate the process"
+    ],
+    "answer": "C",
+    "explanation": "The OS chooses a frame to replace using a page-replacement algorithm."
+  },
+  {
+    "id": "E251-Q56",
+    "exam": 251,
+    "no": 56,
+    "chapter": "8",
+    "level": "Recall",
+    "question": "In paging address translation:",
+    "options": [
+      "The page number is used as an index into the page table",
+      "The page number is the number of entries in the page table",
+      "The page number is the offset in memory",
+      "The page number is the base address of the page table"
+    ],
+    "answer": "A",
+    "explanation": "The page number is used to look up the frame number in the page table."
+  },
+  {
+    "id": "E251-Q57",
+    "exam": 251,
+    "no": 57,
+    "chapter": "8",
+    "level": "Recall",
+    "question": "Which statement about the TLB is correct?",
+    "options": [
+      "Paging with a TLB always needs twice the memory accesses",
+      "Paging with a TLB always needs exactly one memory access",
+      "The TLB is a hardware accelerator for address translation",
+      "The TLB is a software module of the paging system"
+    ],
+    "answer": "C",
+    "explanation": "The TLB is a hardware cache of recent page-table mappings that speeds up address translation."
+  },
+  {
+    "id": "E251-Q58",
+    "exam": 251,
+    "no": 58,
+    "chapter": "9",
+    "level": "Application",
+    "question": "The next 3 questions use this page reference string with 3 frames: 1, 2, 1, 4, 3, 1, 3, 5, 2, 6\nHow many page faults occur with LRU?",
+    "options": [
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "answer": "C",
+    "explanation": "LRU: 1✗ 2✗ 1✓ 4✗ 3✗(evict 2) 1✓ 3✓ 5✗(evict 4) 2✗(evict 1) 6✗(evict 3) → 7 page faults."
+  },
+  {
+    "id": "E251-Q59",
+    "exam": 251,
+    "no": 59,
+    "chapter": "9",
+    "level": "Advanced application",
+    "question": "After the 8th reference, which pages are in memory with the OPTIMAL algorithm?",
+    "options": [
+      "3, 1, 5",
+      "1, 3, 5",
+      "5, 2, 3",
+      "None of the above"
+    ],
+    "answer": "C",
+    "explanation": "OPT: [1, 2, –] → 4 fills [1, 2, 4] → 3 replaces 4 (never used again) → [1, 2, 3] → 5 replaces 1 (not used again) → frames hold 5, 2, 3."
+  },
+  {
+    "id": "E251-Q60",
+    "exam": 251,
+    "no": 60,
+    "chapter": "9",
+    "level": "Application",
+    "question": "Let nf(x) be the number of page faults of algorithm x. Which statement is correct?",
+    "options": [
+      "nf(OPTIMAL) is the smallest",
+      "nf(LRU) > nf(FIFO)",
+      "nf(OPTIMAL) = nf(FIFO)",
+      "None of the above"
+    ],
+    "answer": "A",
+    "explanation": "nf(OPT) = 6, nf(LRU) = 7, nf(FIFO) = 8."
+  },
+  {
+    "id": "E251-Q61",
+    "exam": 251,
+    "no": 61,
+    "chapter": "10A",
+    "level": "Recall",
+    "question": "The procfs file system is used to:",
+    "options": [
+      "Access information about hardware devices connected to the system",
+      "Access system resource information such as CPU, RAM, disk, network",
+      "Access information about the processes running on the system",
+      "Access information about other file systems"
+    ],
+    "answer": "C",
+    "explanation": "procfs is a virtual file system that provides information about processes and kernel state through the /proc directory."
+  },
+  {
+    "id": "E251-Q62",
+    "exam": 251,
+    "no": 62,
+    "chapter": "10B",
+    "level": "Comprehension",
+    "question": "Which allocation method allows the fastest random access?",
+    "options": [
+      "Contiguous allocation",
+      "Linked-list allocation",
+      "Indexed allocation",
+      "Multi-level indexed allocation"
+    ],
+    "answer": "A",
+    "explanation": "Contiguous allocation gives very fast direct access because the blocks lie next to each other on disk."
+  },
+  {
+    "id": "E251-Q63",
+    "exam": 251,
+    "no": 63,
+    "chapter": "10B",
+    "level": "Recall",
+    "question": "In which allocation method does the FCB contain the address of the first block and the number of blocks of the file?",
+    "options": [
+      "Linked allocation",
+      "Indexed allocation",
+      "Contiguous allocation",
+      "Hash allocation"
+    ],
+    "answer": "C",
+    "explanation": "With contiguous allocation only the starting block and the length of the file need to be stored."
+  },
+  {
+    "id": "E251-Q64",
+    "exam": 251,
+    "no": 64,
+    "chapter": "10A",
+    "level": "Recall",
+    "question": "File and directory names on a partition are organized in the:",
+    "options": [
+      "Mount table",
+      "File Control Block (FCB)",
+      "Directory structure",
+      "Volume control block"
+    ],
+    "answer": "C",
+    "explanation": "The directory structure organizes file names, directories and their hierarchy."
   },
   {
     "id": "E252-Q1",
