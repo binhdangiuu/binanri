@@ -1,4 +1,4 @@
-// 300 câu từ 6 đề thi thử cuối kì HK261 môn Hệ điều hành (CO2017)
+// 414 câu: 8 đề thi thử cuối kì HK261 (Đề 1–8, mỗi đề 50 câu) + Đề 252 (14 câu dựng lại từ giấy nháp đề thật) môn Hệ điều hành (CO2017)
 // Mỗi câu: exam (đề số), no (câu số trong đề), chapter, level, question, code?, table?, ask?, options[4], answer, explanation
 const osMock261 = [
   {
@@ -5139,6 +5139,2054 @@ const osMock261 = [
     ],
     "answer": "C",
     "explanation": "Service order: 53 → 65 → 67 → 98 → 122 → 124 → 183 → 199 → 0 → 14 → 37. Total distance = 382 cylinders."
+  },
+  {
+    "id": "E7-Q1",
+    "exam": 7,
+    "no": 1,
+    "chapter": "1",
+    "level": "Recall",
+    "question": "Modern operating systems operate mainly on which mechanism?",
+    "options": [
+      "Interrupt-driven: the CPU pauses its current work when an event such as I/O, a timer or a hardware error occurs, and then handles that event",
+      "Polling: the CPU keeps asking every device whether an event has happened",
+      "Process-driven: every event is always handled by a user process",
+      "Batch-driven: events are processed only after a whole batch of jobs has been collected"
+    ],
+    "answer": "A",
+    "explanation": "Interrupts mean the CPU does not have to wait on or poll devices; a device interrupts the CPU when it finishes. Polling wastes CPU time."
+  },
+  {
+    "id": "E7-Q2",
+    "exam": 7,
+    "no": 2,
+    "chapter": "1",
+    "level": "Comprehension",
+    "question": "Choose the correct statement about multiprogramming and time-sharing:",
+    "options": [
+      "Multiprogramming leaves the CPU idle more often, while time-sharing lowers system performance",
+      "Both allow only one program in memory and need no context switch",
+      "Time-sharing is used only for batch systems, while multiprogramming is used only for interactive systems",
+      "Multiprogramming aims to maximize CPU utilization, while time-sharing slices CPU time so users can interact with the system"
+    ],
+    "answer": "D",
+    "explanation": "Multiprogramming keeps several jobs in memory so the CPU always has work; time-sharing extends it with short time slices to give a small response time."
+  },
+  {
+    "id": "E7-Q3",
+    "exam": 7,
+    "no": 3,
+    "chapter": "1",
+    "level": "Comprehension",
+    "question": "What are the roles of the linker and the loader?",
+    "options": [
+      "The linker combines object files and libraries into an executable file; the loader loads the executable into main memory to run",
+      "Both do the same job: compiling source code into machine code",
+      "The linker turns source code into object files; the loader turns object files back into source code",
+      "The linker loads the program into memory; the loader combines object files into an executable"
+    ],
+    "answer": "A",
+    "explanation": "Order: compile (→ object file) → link (→ executable) → load (into memory to execute)."
+  },
+  {
+    "id": "E7-Q4",
+    "exam": 7,
+    "no": 4,
+    "chapter": "1",
+    "level": "Comprehension",
+    "question": "What is the notable advantage of a monolithic kernel over a microkernel?",
+    "options": [
+      "Higher security and reliability, since all services are separated into user space",
+      "Higher performance, because services share kernel space and call each other directly instead of through message passing",
+      "Easier to extend and maintain thanks to high modularity",
+      "No system calls are needed to communicate with the kernel"
+    ],
+    "answer": "B",
+    "explanation": "Monolithic: little communication overhead so it is fast, but hard to maintain/extend. Microkernel: modular and safer, but pays the message-passing cost."
+  },
+  {
+    "id": "E7-Q5",
+    "exam": 7,
+    "no": 5,
+    "chapter": "1",
+    "level": "Application",
+    "question": "Consider these statements about dual-mode operation:\n(a) User mode may access hardware directly.\n(b) Kernel mode may execute privileged instructions.\n(c) A system call is the way to switch from user mode to kernel mode.\n(d) Dual-mode protects the system from user programs that cause serious errors.\n(e) All instructions run in kernel mode for safety.\nHow many statements are correct?",
+    "options": [
+      "3 statements (b, c, d)",
+      "4 statements",
+      "1 statement",
+      "2 statements"
+    ],
+    "answer": "A",
+    "explanation": "(a) is false: hardware is accessed directly only in kernel mode. (e) is false: applications run in user mode. Correct: (b), (c), (d)."
+  },
+  {
+    "id": "E7-Q6",
+    "exam": 7,
+    "no": 6,
+    "chapter": "2",
+    "level": "Recall",
+    "question": "What ways are there to pass parameters to a system call?",
+    "options": [
+      "1 way only: in registers, since parameters are always small",
+      "2 ways: only in registers or in a temporary file on disk",
+      "3 ways: in registers, in a block/table in memory (its address placed in a register), and on the stack",
+      "3 ways: in registers, in a message queue and through a socket"
+    ],
+    "answer": "C",
+    "explanation": "When there are many or large parameters, they are placed in a memory block or pushed on the stack; the OS reads them from there."
+  },
+  {
+    "id": "E7-Q7",
+    "exam": 7,
+    "no": 7,
+    "chapter": "2",
+    "level": "Recall",
+    "question": "According to the textbook, into how many main groups are system calls divided, and which groups?",
+    "options": [
+      "5 groups: process control, file management, device management, information maintenance, communication and protection",
+      "4 groups: CPU, RAM, disk and network",
+      "7 groups, one for each chapter of the textbook",
+      "3 groups: processes, memory and network"
+    ],
+    "answer": "A",
+    "explanation": "Five groups: process control, file management, device management, information maintenance, communication/protection."
+  },
+  {
+    "id": "E7-Q8",
+    "exam": 7,
+    "no": 8,
+    "chapter": "2",
+    "level": "Recall",
+    "question": "What is the main reason an application usually cannot run unchanged on a different operating system?",
+    "options": [
+      "Applications always run in kernel mode",
+      "The graphical interface is always different",
+      "Each operating system necessarily uses a different application programming language",
+      "Each operating system provides a different set of system calls/APIs (for example POSIX versus Win32)"
+    ],
+    "answer": "D",
+    "explanation": "Applications request services through system calls/APIs; these differ between operating systems, so recompilation or a compatibility layer is needed."
+  },
+  {
+    "id": "E7-Q9",
+    "exam": 7,
+    "no": 9,
+    "chapter": "2",
+    "level": "Comprehension",
+    "question": "What is the benefit of a layered OS structure for debugging?",
+    "options": [
+      "All layers must be debugged at the same time, so testing is more accurate",
+      "Errors can be isolated and traced within a specific layer with little effect on other layers",
+      "Errors in a low layer are automatically ignored by higher layers",
+      "No debugging is needed because each layer repairs itself"
+    ],
+    "answer": "B",
+    "explanation": "Each layer uses only the services of the layer directly below it, so each layer can be tested and debugged from the bottom up fairly easily."
+  },
+  {
+    "id": "E7-Q10",
+    "exam": 7,
+    "no": 10,
+    "chapter": "2",
+    "level": "Comprehension",
+    "question": "What is the strength of the microkernel architecture compared with other architectures?",
+    "options": [
+      "Communication between components has no cost",
+      "No message-passing mechanism is needed",
+      "The highest performance because every service runs in kernel space",
+      "Higher security and reliability: the kernel is small and other services run in user space, so faults spread less across the system"
+    ],
+    "answer": "D",
+    "explanation": "A microkernel keeps only core functions (minimal memory/CPU management, IPC); its drawback is message-passing overhead."
+  },
+  {
+    "id": "E7-Q11",
+    "exam": 7,
+    "no": 11,
+    "chapter": "3",
+    "level": "Comprehension",
+    "question": "When a parent process terminates before its child, how does Linux treat the child (an orphan)?",
+    "options": [
+      "It is adopted by init (or systemd), so its getppid() returns the PID of the adopting process",
+      "It becomes a permanent zombie",
+      "The operating system kills it immediately",
+      "It keeps running but has no parent and therefore no PID"
+    ],
+    "answer": "A",
+    "explanation": "An orphan is re-parented to init/systemd, which calls wait() to reap it when it terminates."
+  },
+  {
+    "id": "E7-Q12",
+    "exam": 7,
+    "no": 12,
+    "chapter": "3",
+    "level": "Comprehension",
+    "question": "In UNIX/Linux, what is the main purpose of the exec() family of functions?",
+    "options": [
+      "Create a new child process that is a copy of the caller",
+      "Terminate the current process and return an exit code to the parent",
+      "Replace the memory image of the calling process with a new program; the PID stays the same",
+      "Wait for a child process to terminate"
+    ],
+    "answer": "C",
+    "explanation": "exec() loads a new program into the same process (code/data are replaced); it is usually used after fork() so the child runs a different program."
+  },
+  {
+    "id": "E7-Q13",
+    "exam": 7,
+    "no": 13,
+    "chapter": "3",
+    "level": "Comprehension",
+    "question": "With blocking message passing, what happens at a receive() call?",
+    "options": [
+      "The receiver always immediately gets an empty message",
+      "The sender is blocked until the receiver terminates",
+      "The operating system creates a substitute message",
+      "The receiving process is blocked until a message arrives"
+    ],
+    "answer": "D",
+    "explanation": "Blocking receive waits until a message is available; non-blocking receive returns immediately (with a valid message or null)."
+  },
+  {
+    "id": "E7-Q14",
+    "exam": 7,
+    "no": 14,
+    "chapter": "3",
+    "level": "Comprehension",
+    "question": "Which IPC mechanism is usually more efficient when large amounts of data must be exchanged between processes on the same machine?",
+    "options": [
+      "Named pipes, since they need no synchronization",
+      "Shared memory: after setup, processes read/write the common region directly without the kernel mediating each transfer",
+      "Signals, since they can carry arbitrary data",
+      "Message passing: every message is copied by the kernel, so it is always faster"
+    ],
+    "answer": "B",
+    "explanation": "Shared memory needs the kernel only at setup, but processes must synchronize access themselves. Message passing suits distributed systems/small data."
+  },
+  {
+    "id": "E7-Q15",
+    "exam": 7,
+    "no": 15,
+    "chapter": "3",
+    "level": "Application",
+    "question": "Given the following C code (assume fork() succeeds):",
+    "code": "int x = 0, y = 4;\nint pid = fork();\nif (pid == 0) { x = y; printf(\"Child: %d; \", x); }\nelse          { x = y * 3; printf(\"Parent: %d; \", x); }",
+    "ask": "The possible output is:",
+    "options": [
+      "Parent: 12; Child: 4; (the order of the two lines may vary)",
+      "Parent: 12; Child: 12;",
+      "Child: 12; Parent: 12;",
+      "Parent: 4; Child: 12;"
+    ],
+    "answer": "A",
+    "explanation": "After fork() parent and child have separate memory: the child has x = y = 4; the parent has x = 4 × 3 = 12. The print order depends on the scheduler."
+  },
+  {
+    "id": "E7-Q16",
+    "exam": 7,
+    "no": 16,
+    "chapter": "4",
+    "level": "Recall",
+    "question": "Which of the following do threads of the same process normally share?",
+    "options": [
+      "Each thread's own stack",
+      "Both the stack and the registers",
+      "Code, global data (data/heap) and open files",
+      "CPU registers and the program counter (PC)"
+    ],
+    "answer": "C",
+    "explanation": "Each thread has its own PC, registers and stack; code, data, heap and open files are shared within the process."
+  },
+  {
+    "id": "E7-Q17",
+    "exam": 7,
+    "no": 17,
+    "chapter": "4",
+    "level": "Comprehension",
+    "question": "Why does every thread need its own registers and stack while code, data and files are shared?",
+    "options": [
+      "Because each thread has its own flow of execution and call state, while the resources belong to the whole process",
+      "Because the OS forbids threads from writing to a common stack",
+      "Because code and data cannot be copied",
+      "Because registers and stack use little memory so they need not be shared"
+    ],
+    "answer": "A",
+    "explanation": "Execution state (PC, registers, stack) must be private so threads run independently; the other resources are shared, which makes thread creation lighter than process creation."
+  },
+  {
+    "id": "E7-Q18",
+    "exam": 7,
+    "no": 18,
+    "chapter": "4",
+    "level": "Comprehension",
+    "question": "Compared with creating a new process, creating a thread inside the same process is:",
+    "options": [
+      "Identical, since both create a new page table",
+      "Heavier, since the whole address space must be copied",
+      "Lighter and faster, since threads share the address space and resources and only need their own stack and context",
+      "Impossible without using fork()"
+    ],
+    "answer": "C",
+    "explanation": "Thread creation only allocates a thread structure (PC, registers, stack); process creation must allocate a PCB and an address space."
+  },
+  {
+    "id": "E7-Q19",
+    "exam": 7,
+    "no": 19,
+    "chapter": "4",
+    "level": "Application",
+    "question": "A program is 5% sequential and the rest is fully parallelizable. By Amdahl's law, the speedup on 20 cores is (rounded to 2 decimals):",
+    "options": [
+      "1.05",
+      "20",
+      "10.26",
+      "19"
+    ],
+    "answer": "C",
+    "explanation": "speedup = 1 / (S + (1−S)/N) = 1 / (0.05 + 0.95/20) = 10.26."
+  },
+  {
+    "id": "E7-Q20",
+    "exam": 7,
+    "no": 20,
+    "chapter": "4",
+    "level": "Application",
+    "question": "In the many-to-one model, what happens when one user thread makes a blocking system call?",
+    "options": [
+      "The kernel automatically creates another kernel thread for each other thread",
+      "The whole process blocks, because a single kernel thread serves all user threads",
+      "Only that user thread blocks; the other threads keep running in parallel",
+      "The operating system kills that user thread"
+    ],
+    "answer": "B",
+    "explanation": "Many-to-one has just one kernel thread, so it cannot run in parallel on multiple cores and one blocking call blocks the entire process."
+  },
+  {
+    "id": "E7-Q21",
+    "exam": 7,
+    "no": 21,
+    "chapter": "5",
+    "level": "Comprehension",
+    "question": "Why is SJF hard to implement exactly in short-term CPU scheduling?",
+    "options": [
+      "Because SJF needs too many tiny quanta",
+      "The length of the next CPU burst is not known in advance, so it can only be estimated, for example with an exponential average of previous bursts",
+      "Because SJF works only with a single CPU",
+      "Because SJF always causes deadlock"
+    ],
+    "answer": "B",
+    "explanation": "SJF minimizes average waiting time but needs burst lengths; in practice τ(n+1) = α·t(n) + (1−α)·τ(n) is used."
+  },
+  {
+    "id": "E7-Q22",
+    "exam": 7,
+    "no": 22,
+    "chapter": "5",
+    "level": "Comprehension",
+    "question": "Which of the following algorithms does not cause starvation?",
+    "options": [
+      "Round Robin",
+      "Shortest Job First",
+      "Shortest Remaining Time First",
+      "Priority scheduling without aging"
+    ],
+    "answer": "A",
+    "explanation": "RR gives every process a quantum in turn, so everyone runs; SJF/SRTF/Priority can starve long or low-priority processes."
+  },
+  {
+    "id": "E7-Q23",
+    "exam": 7,
+    "no": 23,
+    "chapter": "5",
+    "level": "Comprehension",
+    "question": "In a Multilevel Feedback Queue (MLFQ), what is aging used for?",
+    "options": [
+      "To promote a process that has waited too long in a low-priority queue to a higher queue to avoid starvation",
+      "To double the quantum of every queue",
+      "To lower the priority of a process that uses little CPU",
+      "To remove processes that wait too long from the system"
+    ],
+    "answer": "A",
+    "explanation": "Aging gradually raises priority with waiting time, ensuring a process never waits indefinitely."
+  },
+  {
+    "id": "E7-Q24",
+    "exam": 7,
+    "no": 24,
+    "chapter": "5",
+    "level": "Application",
+    "question": "The processes below are scheduled with Round Robin, quantum q = 2 ms (a newly arrived process is placed in the queue before the process whose quantum has just expired). The average waiting time (ms) is:",
+    "table": {
+      "head": [
+        "Process",
+        "Arrival (ms)",
+        "CPU burst (ms)"
+      ],
+      "rows": [
+        [
+          "P1",
+          "0",
+          "7"
+        ],
+        [
+          "P2",
+          "2",
+          "4"
+        ],
+        [
+          "P3",
+          "3",
+          "1"
+        ],
+        [
+          "P4",
+          "5",
+          "3"
+        ]
+      ]
+    },
+    "options": [
+      "8.75",
+      "5",
+      "4",
+      "6"
+    ],
+    "answer": "B",
+    "explanation": "Gantt: P1[0–2] | P2[2–4] | P1[4–6] | P3[6–7] | P2[7–9] | P4[9–11] | P1[11–13] | P4[13–14] | P1[14–15]. Waiting time = completion − arrival − burst: P1=8, P2=3, P3=3, P4=6. Average = 5 ms."
+  },
+  {
+    "id": "E7-Q25",
+    "exam": 7,
+    "no": 25,
+    "chapter": "5",
+    "level": "Application",
+    "question": "Use SRTF (preemptive SJF) for the processes below. The average turnaround time (ms) is:",
+    "table": {
+      "head": [
+        "Process",
+        "Arrival (ms)",
+        "CPU burst (ms)"
+      ],
+      "rows": [
+        [
+          "P1",
+          "0",
+          "8"
+        ],
+        [
+          "P2",
+          "1",
+          "4"
+        ],
+        [
+          "P3",
+          "2",
+          "2"
+        ],
+        [
+          "P4",
+          "4",
+          "1"
+        ]
+      ]
+    },
+    "options": [
+      "6.25",
+      "2.5",
+      "9",
+      "10.5"
+    ],
+    "answer": "A",
+    "explanation": "Completion: P1=15, P2=8, P3=4, P4=5. Turnaround = completion − arrival: P1=15, P2=7, P3=2, P4=1. Average = 6.25 ms."
+  },
+  {
+    "id": "E7-Q26",
+    "exam": 7,
+    "no": 26,
+    "chapter": "6",
+    "level": "Comprehension",
+    "question": "When a lock is implemented with the atomic test_and_set() instruction, which problem can occur?",
+    "options": [
+      "CPU utilization is always 0",
+      "Busy waiting, and bounded waiting is not guaranteed, so starvation is possible",
+      "Deadlock always occurs",
+      "Mutual exclusion is violated"
+    ],
+    "answer": "B",
+    "explanation": "test_and_set guarantees mutual exclusion, but waiting processes spin and there is no fair ordering."
+  },
+  {
+    "id": "E7-Q27",
+    "exam": 7,
+    "no": 27,
+    "chapter": "6",
+    "level": "Comprehension",
+    "question": "In the Producer–Consumer problem with an n-slot buffer using semaphores, which initialization is correct?",
+    "options": [
+      "mutex = 0, empty = 0, full = n",
+      "mutex = 1, empty = n, full = 0",
+      "mutex = n, empty = 1, full = 0",
+      "mutex = 1, empty = 0, full = n"
+    ],
+    "answer": "B",
+    "explanation": "empty counts free slots (initially n), full counts filled slots (initially 0), and mutex protects access to the buffer."
+  },
+  {
+    "id": "E7-Q28",
+    "exam": 7,
+    "no": 28,
+    "chapter": "6",
+    "level": "Application",
+    "question": "In Peterson's solution for two processes P0, P1, Pi sets flag[i] = true and then turn = j. When may Pi enter its critical section?",
+    "options": [
+      "When flag[j] == true and turn == j",
+      "When turn == j regardless of flag[j]",
+      "When flag[j] == false or turn == i",
+      "Only when flag[j] == false"
+    ],
+    "answer": "C",
+    "explanation": "The wait condition is while (flag[j] && turn == j). So Pi enters when flag[j] == false or turn == i."
+  },
+  {
+    "id": "E7-Q29",
+    "exam": 7,
+    "no": 29,
+    "chapter": "6",
+    "level": "Application",
+    "question": "A counting semaphore S is initialized to 5. Seven processes in a row call wait(S) with no signal(S) in between. The value of S and the number of blocked processes are:",
+    "options": [
+      "S = -2, 7 processes blocked",
+      "S = 0, 2 processes blocked",
+      "S = -2, 2 processes blocked",
+      "S = 5, 0 processes blocked"
+    ],
+    "answer": "C",
+    "explanation": "The first 5 waits bring S to 0 (no blocking). Each further wait decrements S and blocks a process: S = 5 − 7 = −2, blocked = |S| = 2."
+  },
+  {
+    "id": "E7-Q30",
+    "exam": 7,
+    "no": 30,
+    "chapter": "7",
+    "level": "Advanced application",
+    "question": "A system has 4 processes, each needing at most 3 resources of the same type (requested one at a time). The minimum number of resources that guarantees no deadlock is:",
+    "options": [
+      "12",
+      "9",
+      "8",
+      "13"
+    ],
+    "answer": "B",
+    "explanation": "In the worst case each process holds 2 resources: 4×2 = 8. One more resource lets some process finish: R ≥ 8+1 = 9."
+  },
+  {
+    "id": "E7-Q31",
+    "exam": 7,
+    "no": 31,
+    "chapter": "8",
+    "level": "Comprehension",
+    "question": "At which stage of address binding can a program's logical and physical addresses differ?",
+    "options": [
+      "Load-time binding always makes the two addresses identical",
+      "Only when the source code is written",
+      "Compile-time binding",
+      "Execution-time binding (needs hardware MMU support)"
+    ],
+    "answer": "D",
+    "explanation": "Compile time: absolute addresses, so the two coincide; execution time: logical addresses are translated dynamically at run time, so they differ from physical addresses."
+  },
+  {
+    "id": "E7-Q32",
+    "exam": 7,
+    "no": 32,
+    "chapter": "8",
+    "level": "Application",
+    "question": "The base register = 20000 and the limit register = 5000. The CPU generates logical addresses 5000 and 4999 in turn. The result is:",
+    "options": [
+      "Both cause a trap",
+      "5000 maps to physical address 20000; 4999 causes a trap",
+      "5000 maps to physical address 25000; 4999 maps to 24999",
+      "5000 causes a trap (address out of range); 4999 maps to physical address 24999"
+    ],
+    "answer": "D",
+    "explanation": "A logical address is valid when 0 ≤ d < limit. 5000 ≥ limit → trap. 4999 → 20000 + 4999 = 24999."
+  },
+  {
+    "id": "E7-Q33",
+    "exam": 7,
+    "no": 33,
+    "chapter": "8",
+    "level": "Application",
+    "question": "Free holes in address order: 150 KB, 300 KB, 80 KB, 500 KB, 220 KB. Requests arrive in order: 120 KB, 270 KB, 70 KB, 200 KB. With Best-Fit, which hole receives the last request (200 KB)?",
+    "options": [
+      "The 300 KB hole, leaving 100 KB",
+      "The 500 KB hole, leaving 300 KB",
+      "The 230 KB hole, leaving 30 KB",
+      "The 220 KB hole, leaving 20 KB"
+    ],
+    "answer": "D",
+    "explanation": "Best-Fit picks the smallest hole that fits. Allocation order: 120→150, 270→300, 70→80, 200→220 (20 KB left). First-Fit would use the 500 KB hole; Worst-Fit the largest remaining hole."
+  },
+  {
+    "id": "E7-Q34",
+    "exam": 7,
+    "no": 34,
+    "chapter": "8",
+    "level": "Application",
+    "question": "Logical address of 30 bits, page size 2^11 bytes, single-level page table, each entry 4 bytes. The page-table size of a process using the full address space is:",
+    "options": [
+      "4 MB",
+      "1 MB",
+      "2 MB",
+      "8 MB"
+    ],
+    "answer": "C",
+    "explanation": "Number of pages = 2^30−11 = 2^19. Table size = 2^19 × 4 B = 2 MB."
+  },
+  {
+    "id": "E7-Q35",
+    "exam": 7,
+    "no": 35,
+    "chapter": "8",
+    "level": "Application",
+    "question": "Segment table of a process:",
+    "table": {
+      "head": [
+        "Segment",
+        "Base",
+        "Length"
+      ],
+      "rows": [
+        [
+          "0",
+          "1200",
+          "300"
+        ],
+        [
+          "1",
+          "2500",
+          "1000"
+        ],
+        [
+          "2",
+          "500",
+          "150"
+        ],
+        [
+          "3",
+          "3600",
+          "700"
+        ]
+      ]
+    },
+    "ask": "The physical address of logical address (3, 450) is:",
+    "options": [
+      "450",
+      "4050",
+      "4150",
+      "3600"
+    ],
+    "answer": "B",
+    "explanation": "Segment 3: base = 3600, length = 700. Offset 450 < 700 is valid → 3600 + 450 = 4050."
+  },
+  {
+    "id": "E7-Q36",
+    "exam": 7,
+    "no": 36,
+    "chapter": "9",
+    "level": "Recall",
+    "question": "Why is the pager in demand paging also called a lazy swapper?",
+    "options": [
+      "It never writes pages to disk",
+      "It always loads the whole program when the process starts",
+      "It loads a page into memory only when that page is actually referenced",
+      "It works only when the system is idle"
+    ],
+    "answer": "C",
+    "explanation": "Lazy: loading is postponed until needed (page fault), saving I/O and memory."
+  },
+  {
+    "id": "E7-Q37",
+    "exam": 7,
+    "no": 37,
+    "chapter": "9",
+    "level": "Application",
+    "question": "Memory access time is 200 ns, the page-fault service time is 8 ms, and the page-fault probability is p = 1/2000. The effective access time (EAT) is:",
+    "options": [
+      "4199.9 ns",
+      "4000 ns",
+      "2100 ns",
+      "8000200 ns"
+    ],
+    "answer": "A",
+    "explanation": "EAT = (1 − p)·200 + p·8,000,000 = 199.9 + 4000 = 4199.9 ns."
+  },
+  {
+    "id": "E7-Q38",
+    "exam": 7,
+    "no": 38,
+    "chapter": "9",
+    "level": "Application",
+    "question": "A parent and child have just forked and use Copy-on-Write, sharing 3 pages A, B, C (3 physical frames). The child then writes to page B. The total number of physical frames used for these pages is:",
+    "options": [
+      "3 frames (no extra frame)",
+      "4 frames (A, B, C shared + 1 new frame holding the child's copy of B)",
+      "5 frames",
+      "6 frames (each process has its own copy of all 3 pages)"
+    ],
+    "answer": "B",
+    "explanation": "COW copies only the written page: B is copied to a new frame for the child; A and C stay shared. Total = 3 + 1 = 4."
+  },
+  {
+    "id": "E7-Q39",
+    "exam": 7,
+    "no": 39,
+    "chapter": "9",
+    "level": "Application",
+    "question": "Page reference string (time increasing, newest at the end): 2, 6, 1, 5, 7, 7, 7, 7, 5, 1. With window Δ = 5, the working-set size at the end of the string is:",
+    "options": [
+      "5",
+      "4",
+      "2.5",
+      "3"
+    ],
+    "answer": "D",
+    "explanation": "Working set = pages in the 5 most recent references (7, 7, 7, 5, 1) = {1, 5, 7} → size 3."
+  },
+  {
+    "id": "E7-Q40",
+    "exam": 7,
+    "no": 40,
+    "chapter": "9",
+    "level": "Advanced application",
+    "question": "Page reference string: 1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5. The number of page faults with FIFO using 3 frames and using 4 frames respectively is:",
+    "options": [
+      "9 and 10",
+      "10 and 9",
+      "10 and 10",
+      "9 and 8"
+    ],
+    "answer": "A",
+    "explanation": "FIFO with 3 frames: 9 faults; with 4 frames: 10 faults — more frames gave more faults: this is Belady's anomaly."
+  },
+  {
+    "id": "E7-Q41",
+    "exam": 7,
+    "no": 41,
+    "chapter": "10A",
+    "level": "Recall",
+    "question": "Which of the following is NOT a file attribute (metadata) stored in the FCB/inode?",
+    "options": [
+      "The entire data content of the file",
+      "Protection information (access permissions)",
+      "The file size",
+      "The last modification time"
+    ],
+    "answer": "A",
+    "explanation": "Metadata includes name/identifier, type, location, size, protection, timestamps…; file data lives in data blocks."
+  },
+  {
+    "id": "E7-Q42",
+    "exam": 7,
+    "no": 42,
+    "chapter": "10A",
+    "level": "Recall",
+    "question": "Which structure organizes the names of files and directories on a partition?",
+    "options": [
+      "The free-space list",
+      "The mount table",
+      "The volume control block (superblock)",
+      "The directory structure"
+    ],
+    "answer": "D",
+    "explanation": "The directory structure stores file/directory names and the hierarchy; the mount table lists mounted volumes; the volume control block holds volume-wide information."
+  },
+  {
+    "id": "E7-Q43",
+    "exam": 7,
+    "no": 43,
+    "chapter": "10A",
+    "level": "Comprehension",
+    "question": "What is the advantage of an acyclic-graph directory structure?",
+    "options": [
+      "It lets a directory contain itself",
+      "It lets a file or directory be shared in several places (via links) without copying, while avoiding cycles",
+      "Every file has exactly one path",
+      "It needs no reference counting when deleting files"
+    ],
+    "answer": "B",
+    "explanation": "An acyclic graph allows several names/paths to refer to one file (sharing); since there are no cycles, traversing directories is safe."
+  },
+  {
+    "id": "E7-Q44",
+    "exam": 7,
+    "no": 44,
+    "chapter": "10A",
+    "level": "Comprehension",
+    "question": "After mounting a file system on the directory /mnt/data (which already contained some files), what happens?",
+    "options": [
+      "All the old files are permanently deleted",
+      "The new file system fails because the target directory is not empty",
+      "The old contents of /mnt/data are hidden until the file system is unmounted; accessing /mnt/data now accesses the new file system",
+      "The old contents are automatically merged into the new file system"
+    ],
+    "answer": "C",
+    "explanation": "Mounting attaches the device's tree at the mount point; the existing contents of the mount point are hidden until unmount."
+  },
+  {
+    "id": "E7-Q45",
+    "exam": 7,
+    "no": 45,
+    "chapter": "10A",
+    "level": "Application",
+    "question": "A file has permissions 640 (rw-r-----). What can a user in the owner's group (who is not the owner) do?",
+    "options": [
+      "Read, write and execute",
+      "Read and write the file",
+      "Nothing",
+      "Read the file only"
+    ],
+    "answer": "D",
+    "explanation": "6 = rw- for the owner, 4 = r-- for the group, 0 = --- for others. The group can only read."
+  },
+  {
+    "id": "E7-Q46",
+    "exam": 7,
+    "no": 46,
+    "chapter": "10B",
+    "level": "Recall",
+    "question": "Which file-allocation method gives the fastest random access?",
+    "options": [
+      "Linked allocation, since every block has a pointer to the next",
+      "Contiguous allocation, since only the start block and the offset are needed to compute the block",
+      "FAT allocation without cache",
+      "Allocation must always traverse from the first block"
+    ],
+    "answer": "B",
+    "explanation": "Contiguous: the address of block i = start + i. Linked allocation must follow i pointers."
+  },
+  {
+    "id": "E7-Q47",
+    "exam": 7,
+    "no": 47,
+    "chapter": "10B",
+    "level": "Comprehension",
+    "question": "Compared with linked allocation, what is an advantage of indexed allocation?",
+    "options": [
+      "It needs no extra space for pointers",
+      "It suits only sequential access",
+      "It has no file-size limit even if the index block is tiny",
+      "It supports direct access well, since all pointers are in the index block, and it causes no external fragmentation"
+    ],
+    "answer": "D",
+    "explanation": "The index block holds pointers to data blocks, so reading block i does not require following a chain; the drawback is the space used by index blocks."
+  },
+  {
+    "id": "E7-Q48",
+    "exam": 7,
+    "no": 48,
+    "chapter": "10B",
+    "level": "Comprehension",
+    "question": "After a crash of a journaling file system, what does recovery typically do?",
+    "options": [
+      "Scans the whole disk with fsck and deletes all open files",
+      "Deletes the journal and accepts losing metadata",
+      "Reformats the partition",
+      "Reads the journal to redo committed transactions and discard incomplete ones, so a full disk scan is not needed"
+    ],
+    "answer": "D",
+    "explanation": "The journal records metadata changes beforehand; after reboot only the log needs to be replayed, so recovery is fast."
+  },
+  {
+    "id": "E7-Q49",
+    "exam": 7,
+    "no": 49,
+    "chapter": "10B",
+    "level": "Application",
+    "question": "An i-node has 10 direct pointers, 1 single-indirect pointer and 1 double-indirect pointer. The block size is 2 KB and each pointer is 4 bytes. The maximum file size is:",
+    "options": [
+      "268960788 KB",
+      "524308 KB",
+      "525332 KB (≈ 513 MB)",
+      "1044 KB"
+    ],
+    "answer": "C",
+    "explanation": "Each block holds 2048/4 = 512 pointers. Maximum blocks = 10 + 512 + 512² = 262666. Size = 262666 × 2 KB = 525332 KB ≈ 513 MB."
+  },
+  {
+    "id": "E7-Q50",
+    "exam": 7,
+    "no": 50,
+    "chapter": "10B",
+    "level": "Application",
+    "question": "A 20 GB disk with 8 KB blocks manages free blocks with a bit map (1 bit per block; 1 KB = 1024 bytes). The size of the bit map is:",
+    "options": [
+      "2560 KB",
+      "640 KB",
+      "320 KB",
+      "160 KB"
+    ],
+    "answer": "C",
+    "explanation": "Number of blocks = 20 GB / 8 KB = 2621440. Bit map = 2621440 bits = 327680 bytes = 320 KB."
+  },
+  {
+    "id": "E8-Q1",
+    "exam": 8,
+    "no": 1,
+    "chapter": "1",
+    "level": "Recall",
+    "question": "A computer system is divided into which four main components?",
+    "options": [
+      "Hardware, operating system, application programs and users",
+      "CPU, RAM, ROM and I/O devices",
+      "Kernel, shell, compiler and loader",
+      "Input, output, process and memory"
+    ],
+    "answer": "A",
+    "explanation": "Hardware provides resources; the operating system coordinates them; application programs solve users' problems; users are the people who use the system."
+  },
+  {
+    "id": "E8-Q2",
+    "exam": 8,
+    "no": 2,
+    "chapter": "1",
+    "level": "Recall",
+    "question": "What is the main function of a device controller?",
+    "options": [
+      "To allocate and free main memory for processes",
+      "To schedule processes in the Ready queue",
+      "To manage and carry out I/O operations at the hardware level, working independently of and in parallel with the CPU",
+      "To translate logical addresses into physical addresses"
+    ],
+    "answer": "C",
+    "explanation": "The device controller drives the device itself and interrupts the CPU when done, so CPU and I/O can overlap."
+  },
+  {
+    "id": "E8-Q3",
+    "exam": 8,
+    "no": 3,
+    "chapter": "1",
+    "level": "Recall",
+    "question": "What must a real-time system guarantee?",
+    "options": [
+      "Maximum throughput at any cost, ignoring deadlines",
+      "Correct results within the specified deadline",
+      "Only that the system runs on several networked computers",
+      "Every process gets the same amount of CPU time"
+    ],
+    "answer": "B",
+    "explanation": "Timeliness matters as much as value correctness: missing a deadline counts as failure (hard real-time)."
+  },
+  {
+    "id": "E8-Q4",
+    "exam": 8,
+    "no": 4,
+    "chapter": "1",
+    "level": "Comprehension",
+    "question": "Choose the correct statement about system programs and application programs:",
+    "options": [
+      "System programs provide a convenient environment for developing and running programs (compiler, shell, utilities), while application programs serve users' direct needs",
+      "Both are parts of the hardware",
+      "Application programs are part of the kernel",
+      "System programs are Word, Excel and browsers; application programs are compiler and shell"
+    ],
+    "answer": "A",
+    "explanation": "System programs sit between the OS and applications, supporting operation and software development."
+  },
+  {
+    "id": "E8-Q5",
+    "exam": 8,
+    "no": 5,
+    "chapter": "1",
+    "level": "Comprehension",
+    "question": "Choose the correct statement about object files, executable files and binary files:",
+    "options": [
+      "Object file and executable file are just two names for the same thing",
+      "An object file is a complete executable that can run immediately",
+      "An executable file is produced directly from source code without a linker",
+      "An object file is the result of compilation (not yet fully linked); an executable is the result after linking and can run; a binary file is a file in binary form (machine code or data)"
+    ],
+    "answer": "D",
+    "explanation": "Source → (compile) object file → (link with libraries) executable → (load) runs in memory."
+  },
+  {
+    "id": "E8-Q6",
+    "exam": 8,
+    "no": 6,
+    "chapter": "2",
+    "level": "Recall",
+    "question": "What is a command-line interface (CLI)?",
+    "options": [
+      "A separate operating system used only for servers",
+      "A graphical interface using the mouse and icons",
+      "An interface in which users type text commands to control the operating system, usually through a terminal/shell",
+      "A hardware device for entering data"
+    ],
+    "answer": "C",
+    "explanation": "The CLI/shell reads the user's commands and executes them (usually through system calls or by running the corresponding program)."
+  },
+  {
+    "id": "E8-Q7",
+    "exam": 8,
+    "no": 7,
+    "chapter": "2",
+    "level": "Comprehension",
+    "question": "When is passing system-call parameters on the stack appropriate?",
+    "options": [
+      "When parameters are always fixed and tiny",
+      "When the number or size of parameters varies and may exceed the available registers",
+      "Only when the system call is invoked by an interrupt",
+      "Only when the system call has no parameters"
+    ],
+    "answer": "B",
+    "explanation": "Registers hold only a few small parameters; a stack or a memory block is more flexible."
+  },
+  {
+    "id": "E8-Q8",
+    "exam": 8,
+    "no": 8,
+    "chapter": "2",
+    "level": "Comprehension",
+    "question": "What is the main reason to use a hybrid kernel rather than only a microkernel or a monolithic kernel?",
+    "options": [
+      "It removes the need for system calls entirely",
+      "It removes the need for device drivers",
+      "It combines the performance of a monolithic kernel with the modularity/extensibility of a microkernel",
+      "It absolutely prevents every system failure"
+    ],
+    "answer": "C",
+    "explanation": "Linux, Windows and macOS are hybrid systems: balancing performance, security and extensibility."
+  },
+  {
+    "id": "E8-Q9",
+    "exam": 8,
+    "no": 9,
+    "chapter": "2",
+    "level": "Comprehension",
+    "question": "What is the benefit of separating policy from mechanism when designing an operating system?",
+    "options": [
+      "It makes the operating system need no kernel",
+      "It removes the need for system calls",
+      "Policies can be changed without redesigning the mechanism, making the system flexible",
+      "It makes every program run in kernel mode"
+    ],
+    "answer": "C",
+    "explanation": "Mechanism answers 'how', policy answers 'what'; e.g. the timer mechanism is fixed but the quantum policy can change."
+  },
+  {
+    "id": "E8-Q10",
+    "exam": 8,
+    "no": 10,
+    "chapter": "2",
+    "level": "Application",
+    "question": "Consider these statements:\n(a) A monolithic kernel places many functions in a single kernel.\n(b) A layered design divides the OS into layers from low to high.\n(c) A microkernel moves many services to user space and uses message passing.\n(d) A loadable kernel module lets modules be added to the kernel at run time.\n(e) In a layered structure, a lower layer may freely call higher layers.\nHow many statements are correct?",
+    "options": [
+      "3 statements",
+      "2 statements",
+      "4 statements (a, b, c, d)",
+      "5 statements"
+    ],
+    "answer": "C",
+    "explanation": "(e) is false: each layer uses only the services of the layer directly below it and does not call upward."
+  },
+  {
+    "id": "E8-Q11",
+    "exam": 8,
+    "no": 11,
+    "chapter": "3",
+    "level": "Recall",
+    "question": "What happens when a parent process calls wait()?",
+    "options": [
+      "The parent creates another child process",
+      "The parent blocks until a child terminates, then collects its exit status so the child does not become a zombie",
+      "The parent replaces its memory image with another program",
+      "The parent terminates immediately"
+    ],
+    "answer": "B",
+    "explanation": "wait() synchronizes parent with child and frees the child's entry in the process table."
+  },
+  {
+    "id": "E8-Q12",
+    "exam": 8,
+    "no": 12,
+    "chapter": "3",
+    "level": "Comprehension",
+    "question": "What is a zombie process?",
+    "options": [
+      "A process blocked forever waiting for I/O",
+      "A process that is running but has no parent",
+      "A process that has been completely destroyed with all resources freed",
+      "A process that has terminated but still has an entry in the process table because its parent has not yet called wait() to collect its exit status"
+    ],
+    "answer": "D",
+    "explanation": "A zombie occupies only a process-table entry; once the parent calls wait() (or the parent dies and init cleans up) it is removed."
+  },
+  {
+    "id": "E8-Q13",
+    "exam": 8,
+    "no": 13,
+    "chapter": "3",
+    "level": "Comprehension",
+    "question": "What is the main drawback of direct communication compared with indirect communication?",
+    "options": [
+      "The partner process's identity must be named explicitly, so it is inflexible: changing a process means editing every reference",
+      "It cannot be used for processes on the same machine",
+      "More than two processes must always take part",
+      "Data cannot be sent between two processes"
+    ],
+    "answer": "A",
+    "explanation": "Indirect communication uses a shared mailbox/port, so changing the receiver does not affect the sender."
+  },
+  {
+    "id": "E8-Q14",
+    "exam": 8,
+    "no": 14,
+    "chapter": "3",
+    "level": "Application",
+    "question": "Given the following C code (assume fork() succeeds):",
+    "code": "int x = 2, y = 5;\nint pid = fork();\nif (pid == 0) { x = x * y; printf(\"Child: %d; \", x); }\nelse          { x = x + y; printf(\"Parent: %d; \", x); }",
+    "ask": "The possible output is:",
+    "options": [
+      "Parent: 10; Child: 10;",
+      "Parent: 10; Child: 7;",
+      "Parent: 7; Child: 7;",
+      "Parent: 7; Child: 10; (the order of the two lines may vary)"
+    ],
+    "answer": "D",
+    "explanation": "After fork() the two processes have separate memory: the child computes 2×5 = 10, the parent 2+5 = 7."
+  },
+  {
+    "id": "E8-Q15",
+    "exam": 8,
+    "no": 15,
+    "chapter": "3",
+    "level": "Application",
+    "question": "The code for (i = 0; i < 4; i++) fork(); is run by one process (every fork() succeeds). The number of NEW processes created (not counting the original) is:",
+    "options": [
+      "15",
+      "4",
+      "17",
+      "16"
+    ],
+    "answer": "A",
+    "explanation": "After each iteration the number of processes doubles: total 2^4 = 16, of which 15 are new."
+  },
+  {
+    "id": "E8-Q16",
+    "exam": 8,
+    "no": 16,
+    "chapter": "4",
+    "level": "Recall",
+    "question": "In Pthreads, what is the pthread_join() function used for?",
+    "options": [
+      "It immediately terminates the calling thread",
+      "It blocks the calling thread until the specified thread terminates, and can retrieve its return value",
+      "It kills the entire process",
+      "It creates a new thread running in parallel"
+    ],
+    "answer": "B",
+    "explanation": "pthread_create() creates a thread, pthread_join() waits for a thread to finish, pthread_exit() terminates the calling thread."
+  },
+  {
+    "id": "E8-Q17",
+    "exam": 8,
+    "no": 17,
+    "chapter": "4",
+    "level": "Comprehension",
+    "question": "According to Amdahl's law, if the sequential part of a program is 8%, the maximum speedup as the number of cores tends to infinity is:",
+    "options": [
+      "6.25",
+      "8",
+      "0.92",
+      "12.5"
+    ],
+    "answer": "D",
+    "explanation": "As N → ∞: speedup → 1/S = 1/0.08 = 12.5."
+  },
+  {
+    "id": "E8-Q18",
+    "exam": 8,
+    "no": 18,
+    "chapter": "4",
+    "level": "Comprehension",
+    "question": "What is the main advantage of the one-to-one model over many-to-one?",
+    "options": [
+      "Thread creation is cheaper because no kernel thread is needed",
+      "A blocked thread does not block the whole process, and threads can run in parallel on multiple cores",
+      "It always allows an unlimited number of threads",
+      "It needs no operating-system support for threads"
+    ],
+    "answer": "B",
+    "explanation": "Each user thread maps to a kernel thread; the price is that creating a thread costs more kernel resources."
+  },
+  {
+    "id": "E8-Q19",
+    "exam": 8,
+    "no": 19,
+    "chapter": "4",
+    "level": "Comprehension",
+    "question": "Where is each thread's stack stored?",
+    "options": [
+      "In kernel memory, shared by all threads",
+      "In the PCB of the parent process only, shared by all threads",
+      "In the process's address space, each thread having its own stack region",
+      "In the CPU registers"
+    ],
+    "answer": "C",
+    "explanation": "Threads of one process share the address space, but each has its own stack for call frames and local variables."
+  },
+  {
+    "id": "E8-Q20",
+    "exam": 8,
+    "no": 20,
+    "chapter": "4",
+    "level": "Comprehension",
+    "question": "What is the main purpose of a thread pool?",
+    "options": [
+      "To turn threads into processes",
+      "To increase the number of physical CPU cores",
+      "To automatically fix synchronization bugs",
+      "To create a number of threads in advance and reuse them for requests, avoiding constant thread creation/destruction and limiting the number of threads"
+    ],
+    "answer": "D",
+    "explanation": "A thread pool reduces thread-creation overhead and bounds the number of concurrent threads (e.g. web servers)."
+  },
+  {
+    "id": "E8-Q21",
+    "exam": 8,
+    "no": 21,
+    "chapter": "5",
+    "level": "Comprehension",
+    "question": "Which algorithm is usually the most suitable for scheduling a system with many kinds of processes (both CPU-bound and I/O-bound)?",
+    "options": [
+      "Multilevel Feedback Queue, because it adjusts priority according to process behavior",
+      "Priority scheduling without aging",
+      "SJF, which needs the exact burst known in advance",
+      "Plain FCFS"
+    ],
+    "answer": "A",
+    "explanation": "MLFQ favors I/O-bound/short processes in the upper queues, demotes CPU-heavy processes, and uses aging against starvation."
+  },
+  {
+    "id": "E8-Q22",
+    "exam": 8,
+    "no": 22,
+    "chapter": "5",
+    "level": "Comprehension",
+    "question": "When the Round Robin quantum is chosen very large (larger than every CPU burst), RR behaves like which algorithm?",
+    "options": [
+      "SRTF",
+      "SJF",
+      "Priority scheduling",
+      "FCFS"
+    ],
+    "answer": "D",
+    "explanation": "No one is preempted by quantum expiry, so processes run in arrival order, as in FCFS."
+  },
+  {
+    "id": "E8-Q23",
+    "exam": 8,
+    "no": 23,
+    "chapter": "5",
+    "level": "Application",
+    "question": "Use non-preemptive SJF for the processes below. Which process has the longest waiting time?",
+    "table": {
+      "head": [
+        "Process",
+        "Arrival (ms)",
+        "CPU burst (ms)"
+      ],
+      "rows": [
+        [
+          "P1",
+          "0",
+          "6"
+        ],
+        [
+          "P2",
+          "1",
+          "8"
+        ],
+        [
+          "P3",
+          "2",
+          "7"
+        ],
+        [
+          "P4",
+          "3",
+          "3"
+        ]
+      ]
+    },
+    "options": [
+      "P2 (waits 15 ms)",
+      "P1 (waits 0 ms)",
+      "P3 (waits 7 ms)",
+      "P4 (waits 3 ms)"
+    ],
+    "answer": "A",
+    "explanation": "Run order: P1 → P4 → P3 → P2. Waiting times: P1=0, P2=15, P3=7, P4=3. The longest is P2."
+  },
+  {
+    "id": "E8-Q24",
+    "exam": 8,
+    "no": 24,
+    "chapter": "5",
+    "level": "Application",
+    "question": "Three processes arrive at t = 0, 1, 2 with CPU bursts 5, 3, 6 ms; Round Robin with quantum 2 ms (a newly arrived process enters the queue before the process whose quantum has just expired). The number of CPU turns (each time a process runs for at most one quantum, even when it is the only process left) until all complete is:",
+    "options": [
+      "10",
+      "9",
+      "7",
+      "8"
+    ],
+    "answer": "D",
+    "explanation": "Gantt: P1[0–2] | P2[2–4] | P3[4–6] | P1[6–8] | P2[8–9] | P3[9–11] | P1[11–12] | P3[12–14] → 8 turns."
+  },
+  {
+    "id": "E8-Q25",
+    "exam": 8,
+    "no": 25,
+    "chapter": "5",
+    "level": "Advanced application",
+    "question": "Use priority scheduling (smaller number = higher priority). Compare the average waiting time of the preemptive and non-preemptive versions:",
+    "table": {
+      "head": [
+        "Process",
+        "Arrival",
+        "Burst",
+        "Priority"
+      ],
+      "rows": [
+        [
+          "P1",
+          "0",
+          "6",
+          "3"
+        ],
+        [
+          "P2",
+          "1",
+          "4",
+          "1"
+        ],
+        [
+          "P3",
+          "2",
+          "3",
+          "4"
+        ],
+        [
+          "P4",
+          "3",
+          "5",
+          "2"
+        ],
+        [
+          "P5",
+          "4",
+          "2",
+          "5"
+        ]
+      ]
+    },
+    "options": [
+      "Both are 7.6 ms",
+      "Preemptive: 7.8 ms; Non-preemptive: 7.6 ms",
+      "Preemptive: 9.6 ms; Non-preemptive: 7.8 ms",
+      "Preemptive: 7.6 ms; Non-preemptive: 7.8 ms"
+    ],
+    "answer": "D",
+    "explanation": "Preemptive: P2=0, P4=2, P1=9, P3=13, P5=14 → 7.6. Non-preemptive: P1=0, P2=5, P4=7, P3=13, P5=14 → 7.8."
+  },
+  {
+    "id": "E8-Q26",
+    "exam": 8,
+    "no": 26,
+    "chapter": "6",
+    "level": "Comprehension",
+    "question": "What does an atomic variable guarantee in synchronization programming?",
+    "options": [
+      "All code that uses the variable is automatically safe",
+      "The variable is never cached",
+      "The variable always lives in a CPU register",
+      "Read-modify-write operations such as increment, decrement or compare-and-swap are executed atomically and cannot be interleaved"
+    ],
+    "answer": "D",
+    "explanation": "Atomic variables are usually implemented with hardware instructions such as CAS, avoiding race conditions for single operations."
+  },
+  {
+    "id": "E8-Q27",
+    "exam": 8,
+    "no": 27,
+    "chapter": "6",
+    "level": "Application",
+    "question": "Which solution avoids deadlock in the five dining philosophers problem?",
+    "options": [
+      "Remove all the chopsticks from the table",
+      "Let all 5 philosophers pick up their left chopstick first",
+      "Allow at most 4 philosophers at the table at the same time (or pick up chopsticks only when both can be taken atomically)",
+      "Let each philosopher hold a chopstick forever"
+    ],
+    "answer": "C",
+    "explanation": "If all 5 hold their left chopstick there is a circular wait → deadlock. Limiting to 4 or taking both atomically breaks the circular wait."
+  },
+  {
+    "id": "E8-Q28",
+    "exam": 8,
+    "no": 28,
+    "chapter": "6",
+    "level": "Application",
+    "question": "When a thread calls wait() on a condition variable, how is the associated mutex handled?",
+    "options": [
+      "The mutex is released atomically as the thread sleeps and is re-acquired when the thread is woken up",
+      "The mutex passes to an arbitrary thread",
+      "The mutex is destroyed",
+      "The mutex stays locked while the thread sleeps"
+    ],
+    "answer": "A",
+    "explanation": "If the lock were held during sleep, no other thread could change the condition to wake it → deadlock."
+  },
+  {
+    "id": "E8-Q29",
+    "exam": 8,
+    "no": 29,
+    "chapter": "6",
+    "level": "Application",
+    "question": "Two processes use two semaphores S = Q = 1: P0: wait(S); wait(Q); … and P1: wait(Q); wait(S); … What can happen?",
+    "options": [
+      "Mutual exclusion is always violated",
+      "Deadlock if P0 holds S and P1 holds Q, then each waits for the other semaphore",
+      "Both always enter the critical section at the same time",
+      "There is never a problem since S and Q are different"
+    ],
+    "answer": "B",
+    "explanation": "Opposite acquisition order creates a circular wait; the remedy is for all processes to acquire in the same order."
+  },
+  {
+    "id": "E8-Q30",
+    "exam": 8,
+    "no": 30,
+    "chapter": "7",
+    "level": "Advanced application",
+    "question": "A system has 5 processes, each needing at most 4 resources of the same type. The minimum number of resources that guarantees no deadlock is:",
+    "options": [
+      "19",
+      "16",
+      "20",
+      "15"
+    ],
+    "answer": "B",
+    "explanation": "Worst case each process holds 3: 5×3 = 15. Add 1 → 16."
+  },
+  {
+    "id": "E8-Q31",
+    "exam": 8,
+    "no": 31,
+    "chapter": "8",
+    "level": "Comprehension",
+    "question": "Compare a Hashed Page Table and an Inverted Page Table:",
+    "options": [
+      "Hashed: the virtual page number is hashed to a slot holding a list of (page, frame) entries, for large address spaces; Inverted: one entry per physical frame, searched by (pid, page number)",
+      "The two structures are identical",
+      "Both have one entry per virtual page of every process",
+      "Hashed has one entry per frame, Inverted uses linked lists by virtual page"
+    ],
+    "answer": "A",
+    "explanation": "An inverted page table saves memory for page tables but searching is slow (usually combined with a hash table)."
+  },
+  {
+    "id": "E8-Q32",
+    "exam": 8,
+    "no": 32,
+    "chapter": "8",
+    "level": "Application",
+    "question": "A system with 34-bit logical addresses and 8 KB pages uses two-level paging; the outer index p1 is 10 bits. How many bits is the inner index p2?",
+    "options": [
+      "13 bits",
+      "10 bits",
+      "12 bits",
+      "11 bits"
+    ],
+    "answer": "D",
+    "explanation": "offset = 13 bits (8 KB). Address = p1 + p2 + d → p2 = 34 − 10 − 13 = 11 bits."
+  },
+  {
+    "id": "E8-Q33",
+    "exam": 8,
+    "no": 33,
+    "chapter": "8",
+    "level": "Application",
+    "question": "Physical memory is 8 GB, the frame size is 4 KB, and each entry of an Inverted Page Table is 8 bytes. The size of the system's inverted page table is:",
+    "options": [
+      "8 MB",
+      "32 MB",
+      "16 MB",
+      "64 MB"
+    ],
+    "answer": "C",
+    "explanation": "An IPT has one entry per physical frame: 8 GB / 4 KB = 2097152 frames. Size = 2097152 × 8 B = 16 MB."
+  },
+  {
+    "id": "E8-Q34",
+    "exam": 8,
+    "no": 34,
+    "chapter": "8",
+    "level": "Application",
+    "question": "The TLB lookup time is 8 ns, the memory access time is 110 ns, and the TLB hit ratio is 95% (single-level page table). The effective access time (EAT) is:",
+    "options": [
+      "123.5 ns",
+      "118 ns",
+      "131.5 ns",
+      "115.5 ns"
+    ],
+    "answer": "A",
+    "explanation": "Hit: 8+110 = 118 ns; miss: 8+110+110 = 228 ns. EAT = 0.95×118 + 0.05×228 = 123.5 ns."
+  },
+  {
+    "id": "E8-Q35",
+    "exam": 8,
+    "no": 35,
+    "chapter": "8",
+    "level": "Application",
+    "question": "A 300 MB process is swapped out to disk and then swapped back in. The transfer rate is 150 MB/s and the latency per transfer is 5 ms. The total swap time (out + in) is:",
+    "options": [
+      "4010 ms",
+      "4005 ms",
+      "4000 ms",
+      "2005 ms"
+    ],
+    "answer": "A",
+    "explanation": "One direction = 300/150 s = 2000 ms + 5 ms = 2005 ms; both directions = 4010 ms."
+  },
+  {
+    "id": "E8-Q36",
+    "exam": 8,
+    "no": 36,
+    "chapter": "9",
+    "level": "Comprehension",
+    "question": "Which of the following statements about demand paging is FALSE?",
+    "options": [
+      "A page is loaded only on its first reference",
+      "A page fault occurs when a page not in RAM is accessed",
+      "All pages of the program must be loaded into RAM before the process starts running",
+      "A program larger than physical RAM can be run"
+    ],
+    "answer": "C",
+    "explanation": "Demand paging loads on demand (lazily), so the whole program need not be loaded first."
+  },
+  {
+    "id": "E8-Q37",
+    "exam": 8,
+    "no": 37,
+    "chapter": "9",
+    "level": "Comprehension",
+    "question": "When CPU utilization drops sharply because of thrashing, what should the operating system do?",
+    "options": [
+      "Reduce the degree of multiprogramming (swap some processes out) or give more frames to the starved processes",
+      "Turn virtual memory off entirely",
+      "Reduce the page size to 1 byte",
+      "Increase the degree of multiprogramming so the CPU has more work"
+    ],
+    "answer": "A",
+    "explanation": "Thrashing happens because processes lack frames and spend most of their time on page faults; adding processes only makes it worse."
+  },
+  {
+    "id": "E8-Q38",
+    "exam": 8,
+    "no": 38,
+    "chapter": "9",
+    "level": "Application",
+    "question": "Page reference string: 2, 3, 2, 1, 5, 2, 4, 5, 3, 2, 5, 2. Memory has 3 frames (initially empty). The number of page faults with LRU is:",
+    "options": [
+      "6",
+      "11",
+      "7",
+      "8"
+    ],
+    "answer": "C",
+    "explanation": "LRU simulation with 3 frames gives 7 page faults (FIFO gives 9)."
+  },
+  {
+    "id": "E8-Q39",
+    "exam": 8,
+    "no": 39,
+    "chapter": "9",
+    "level": "Application",
+    "question": "A buddy system manages a 128 KB region (initially one block). A request asks for 9 KB. The block allocated and the internal fragmentation are:",
+    "options": [
+      "16 KB, internal fragmentation 7 KB",
+      "32 KB, internal fragmentation 23 KB",
+      "8 KB, internal fragmentation 0 KB",
+      "9 KB, internal fragmentation 0 KB"
+    ],
+    "answer": "A",
+    "explanation": "9 KB rounds up to 16 KB (the 128 KB block is halved 3 times). Internal fragmentation = 16 − 9 = 7 KB."
+  },
+  {
+    "id": "E8-Q40",
+    "exam": 8,
+    "no": 40,
+    "chapter": "9",
+    "level": "Advanced application",
+    "question": "Reference string: 1, 3, 2, 4, 3, 1, 5, 3, 2, 6, 1, 3 with 3 frames and the OPT algorithm. After the 8th reference, the pages in memory are:",
+    "options": [
+      "{2, 3, 5}",
+      "{2, 4, 5}",
+      "{1, 2, 4}",
+      "{1, 3, 5}"
+    ],
+    "answer": "D",
+    "explanation": "OPT simulation up to the 8th reference: memory holds {1, 3, 5}."
+  },
+  {
+    "id": "E8-Q41",
+    "exam": 8,
+    "no": 41,
+    "chapter": "10A",
+    "level": "Recall",
+    "question": "What is the procfs file system (/proc) in Linux used for?",
+    "options": [
+      "It backs up the file system",
+      "It provides information about processes and kernel state as virtual files",
+      "It stores user data permanently on disk",
+      "It encrypts the whole disk"
+    ],
+    "answer": "B",
+    "explanation": "/proc//... lets process information (memory, state, …) be read with ordinary file operations."
+  },
+  {
+    "id": "E8-Q42",
+    "exam": 8,
+    "no": 42,
+    "chapter": "10A",
+    "level": "Recall",
+    "question": "Distinguish absolute paths from relative paths:",
+    "options": [
+      "The two always give the same string",
+      "An absolute path starts from the root directory (/); a relative path starts from the current working directory",
+      "Relative paths apply only to directories, absolute paths only to files",
+      "An absolute path starts from the current working directory; a relative path starts from the root"
+    ],
+    "answer": "B",
+    "explanation": "Example: /home/an/a.txt is absolute; if the working directory is /home/an then a.txt or ./a.txt is relative."
+  },
+  {
+    "id": "E8-Q43",
+    "exam": 8,
+    "no": 43,
+    "chapter": "10A",
+    "level": "Comprehension",
+    "question": "In a layered file-system architecture, which layer translates a file's logical block addresses into physical blocks and manages free space?",
+    "options": [
+      "The logical file system, which only manages directory names",
+      "I/O control (device drivers)",
+      "The file-organization module",
+      "Application programs"
+    ],
+    "answer": "C",
+    "explanation": "Logical FS: metadata/FCB and directories; file-organization module: logical → physical block mapping and free space; basic FS: issues block read/write commands; I/O control: drivers."
+  },
+  {
+    "id": "E8-Q44",
+    "exam": 8,
+    "no": 44,
+    "chapter": "10A",
+    "level": "Comprehension",
+    "question": "When a process calls open() on a file, what does the system typically do?",
+    "options": [
+      "Copies the entire file contents into memory immediately",
+      "Deletes the file from the directory",
+      "Reformats the partition holding the file",
+      "Looks the file up in the directory, loads its FCB into the system-wide open-file table, creates a per-process entry and returns a file descriptor"
+    ],
+    "answer": "D",
+    "explanation": "The system-wide open-file table stores shared information (FCB); the per-process table stores the position pointer and access mode."
+  },
+  {
+    "id": "E8-Q45",
+    "exam": 8,
+    "no": 45,
+    "chapter": "10A",
+    "level": "Application",
+    "question": "An executable file owned by root (for example the ping command) should run with the owner's privileges when started by an ordinary user. What is needed?",
+    "options": [
+      "Rename the file with a .root extension",
+      "Set the sticky bit on the directory containing it",
+      "Set the setuid bit on that file",
+      "Run the operating system in user mode"
+    ],
+    "answer": "C",
+    "explanation": "setuid makes the process run with the file owner's (root's) effective UID while executing that program."
+  },
+  {
+    "id": "E8-Q46",
+    "exam": 8,
+    "no": 46,
+    "chapter": "10B",
+    "level": "Comprehension",
+    "question": "Why is FAT still used on USB drives and memory cards instead of NTFS?",
+    "options": [
+      "FAT has stronger journaling than NTFS",
+      "It is simple, lightweight and compatible with almost all operating systems and devices",
+      "FAT supports larger files than NTFS",
+      "FAT encrypts data by default"
+    ],
+    "answer": "B",
+    "explanation": "FAT is simple, so embedded devices, cameras and players can all read it; but it lacks the journaling/permissions of NTFS."
+  },
+  {
+    "id": "E8-Q47",
+    "exam": 8,
+    "no": 47,
+    "chapter": "10B",
+    "level": "Comprehension",
+    "question": "What is the main characteristic of a log-structured file system (LFS)?",
+    "options": [
+      "It writes data but no metadata",
+      "All changes are written sequentially as consecutive log records, giving high write speed and easy recovery",
+      "Every write overwrites the old location directly",
+      "It needs no buffer cache"
+    ],
+    "answer": "B",
+    "explanation": "LFS turns random writes into sequential writes; it needs a cleaner to reclaim old parts of the log."
+  },
+  {
+    "id": "E8-Q48",
+    "exam": 8,
+    "no": 48,
+    "chapter": "10B",
+    "level": "Comprehension",
+    "question": "In free-space management by grouping, what does the first block of the free list store?",
+    "options": [
+      "The names of all existing files",
+      "The addresses of the next n free blocks; the last block of the group points to the block holding the next n addresses",
+      "Just one bit for each block of the disk",
+      "The last access time of the disk"
+    ],
+    "answer": "B",
+    "explanation": "Grouping stores the addresses of many free blocks at once, so finding a group of free blocks is faster than with a simple linked list."
+  },
+  {
+    "id": "E8-Q49",
+    "exam": 8,
+    "no": 49,
+    "chapter": "10B",
+    "level": "Application",
+    "question": "A RAID 5 system uses 4 disks of 2 TB each. The usable capacity (after subtracting parity) is:",
+    "options": [
+      "6 TB",
+      "5 TB",
+      "4 TB",
+      "8 TB"
+    ],
+    "answer": "A",
+    "explanation": "RAID 5 dedicates the capacity of one disk to (distributed) parity: (4−1) × 2 = 6 TB; it tolerates one disk failure."
+  },
+  {
+    "id": "E8-Q50",
+    "exam": 8,
+    "no": 50,
+    "chapter": "10B",
+    "level": "Application",
+    "question": "The disk head is at cylinder 60 and the request queue is: 20, 95, 150, 45, 120, 180. Using SSTF, the total number of cylinders the head moves is:",
+    "options": [
+      "230",
+      "200",
+      "180",
+      "260"
+    ],
+    "answer": "B",
+    "explanation": "Service order: 60 → 45 → 20 → 95 → 120 → 150 → 180 → total = 200 cylinders."
+  },
+  {
+    "id": "E252-Q1",
+    "exam": 252,
+    "no": 1,
+    "chapter": "3",
+    "level": "Comprehension",
+    "question": "Which statement correctly distinguishes an orphan process from a zombie process?",
+    "options": [
+      "A zombie keeps using CPU time, while an orphan keeps only its PCB",
+      "An orphan has terminated but its parent has not yet called wait(); a zombie is still running after its parent terminated",
+      "Both are processes that the kernel kills immediately when the parent terminates",
+      "A zombie has terminated but its parent has not yet called wait(); an orphan is still running after its parent terminated and is adopted by init/systemd"
+    ],
+    "answer": "D",
+    "explanation": "Zombie: finished, but its entry stays in the process table until the parent calls wait() to collect the exit status. Orphan: its parent exited first; it is re-parented to init/systemd, which later reaps it."
+  },
+  {
+    "id": "E252-Q2",
+    "exam": 252,
+    "no": 2,
+    "chapter": "3",
+    "level": "Comprehension",
+    "question": "What is the main disadvantage of IPC through shared memory?",
+    "options": [
+      "It cannot exchange large amounts of data",
+      "Every read and write needs a system call, so it is slow",
+      "It works only between processes on different machines",
+      "The processes must use a synchronization mechanism themselves to avoid data inconsistency"
+    ],
+    "answer": "D",
+    "explanation": "After setup the kernel is not involved, which makes shared memory fast; the price is that concurrent access must be synchronized (semaphores, mutexes) to avoid race conditions and inconsistent data."
+  },
+  {
+    "id": "E252-Q3",
+    "exam": 252,
+    "no": 3,
+    "chapter": "4",
+    "level": "Application",
+    "question": "An e-commerce web server receives 10,000 concurrent requests. Which approach handles them most efficiently?",
+    "options": [
+      "Create a new process with fork() for every request",
+      "Use a thread pool: pre-create a fixed number of threads that wait in the pool, so existing threads are reused to handle new requests",
+      "Create a new thread for every request and destroy it after the reply",
+      "Handle all requests one by one in a single thread"
+    ],
+    "answer": "B",
+    "explanation": "A thread pool avoids the cost of creating/destroying a thread per request and bounds the number of concurrent threads, so the server is not overwhelmed."
+  },
+  {
+    "id": "E252-Q4",
+    "exam": 252,
+    "no": 4,
+    "chapter": "4",
+    "level": "Application",
+    "question": "Consider the program:",
+    "code": "int main() {\n    pthread_t tid;\n    fork(); fork();\n    pthread_create(&tid, NULL, worker, NULL);\n    pthread_join(tid, NULL);\n    sleep(10);\n    return 0;\n}",
+    "ask": "Assuming every call succeeds, how many processes exist and how many worker threads are created in total?",
+    "options": [
+      "4 processes, 1 worker thread",
+      "4 processes, 4 worker threads",
+      "3 processes, 3 worker threads",
+      "2 processes, 2 worker threads"
+    ],
+    "answer": "B",
+    "explanation": "Two fork() calls in sequence give 2² = 4 processes. Each of them executes pthread_create() once → 4 worker threads (8 threads in total counting each process's main thread). After pthread_join(), during sleep(10) each process has only its main thread left."
+  },
+  {
+    "id": "E252-Q5",
+    "exam": 252,
+    "no": 5,
+    "chapter": "5",
+    "level": "Comprehension",
+    "question": "Which statement best describes the primary function of the dispatcher, as distinct from the short-term (CPU) scheduler?",
+    "options": [
+      "It decides which jobs are admitted into memory (long-term scheduling)",
+      "It selects which ready process should run next",
+      "It swaps processes between memory and disk (medium-term scheduling)",
+      "It gives control of the CPU to the process chosen by the short-term scheduler: context switch, switch to user mode, jump to the proper location in the program"
+    ],
+    "answer": "D",
+    "explanation": "The scheduler decides which process runs; the dispatcher actually hands over the CPU. The time it takes is the dispatch latency."
+  },
+  {
+    "id": "E252-Q6",
+    "exam": 252,
+    "no": 6,
+    "chapter": "5",
+    "level": "Comprehension",
+    "question": "For a mix of short and long processes, which scheduling algorithm gives the highest throughput?",
+    "options": [
+      "First-Come, First-Served",
+      "Shortest Job First (SJF / SRTF)",
+      "Round Robin with a very small quantum",
+      "Priority scheduling with aging"
+    ],
+    "answer": "B",
+    "explanation": "Running short jobs first completes the most processes per unit of time. FCFS lets long jobs hold up short ones (convoy effect); a tiny RR quantum wastes time on context switches."
+  },
+  {
+    "id": "E252-Q7",
+    "exam": 252,
+    "no": 7,
+    "chapter": "5",
+    "level": "Comprehension",
+    "question": "What is the main drawback of Priority scheduling compared with Round Robin?",
+    "options": [
+      "Every process gets the same response time, so urgent processes are not favored",
+      "It can never be preemptive",
+      "Low-priority processes may starve (indefinite blocking); the usual fix is aging",
+      "It always has a higher context-switch overhead than RR"
+    ],
+    "answer": "C",
+    "explanation": "With priorities, a steady stream of high-priority processes can keep a low-priority one waiting forever. Aging gradually raises the priority of waiting processes. RR gives every process a turn, so nobody starves."
+  },
+  {
+    "id": "E252-Q8",
+    "exam": 252,
+    "no": 8,
+    "chapter": "5",
+    "level": "Application",
+    "question": "Processes are scheduled with Round Robin, quantum q = 3 ms (a newly arrived process is queued before the process whose quantum has just expired). The average waiting time is:",
+    "table": {
+      "head": [
+        "Process",
+        "Arrival (ms)",
+        "CPU burst (ms)"
+      ],
+      "rows": [
+        [
+          "P1",
+          "0",
+          "9"
+        ],
+        [
+          "P2",
+          "1",
+          "4"
+        ],
+        [
+          "P3",
+          "2",
+          "2"
+        ],
+        [
+          "P4",
+          "4",
+          "5"
+        ]
+      ]
+    },
+    "options": [
+      "10 ms",
+      "9 ms",
+      "8.5 ms",
+      "8.25 ms"
+    ],
+    "answer": "C",
+    "explanation": "Gantt: P1[0–3] | P2[3–6] | P3[6–8] | P1[8–11] | P4[11–14] | P2[14–15] | P1[15–18] | P4[18–20]. Waiting = completion − arrival − burst: P1 = 18−0−9 = 9, P2 = 15−1−4 = 10, P3 = 8−2−2 = 4, P4 = 20−4−5 = 11. Average = 34/4 = 8.5 ms. Note: the draft ran P4 at t = 8 and got 8.25. P1 went back to the queue at t = 3, before P4 arrived at t = 4, so P1 runs at t = 8. (Even with the draft's Gantt order, P4 would wait 9 ms, not 8, and the average would also be 8.5.)"
+  },
+  {
+    "id": "E252-Q9",
+    "exam": 252,
+    "no": 9,
+    "chapter": "6",
+    "level": "Advanced application",
+    "question": "In a multiprocessor system a critical section is protected by a spinlock:",
+    "code": "acquire(lock);\n/* critical section */\nrelease(lock);",
+    "ask": "Which statement is correct?",
+    "options": [
+      "A spinlock suits short critical sections on a multiprocessor: a waiting thread spins on another core without a context switch, at the cost of busy waiting",
+      "Spinlocks are best for long critical sections on a single-processor system",
+      "A spinlock puts the waiting thread to sleep, so no CPU time is wasted",
+      "acquire() and release() do not need to be atomic"
+    ],
+    "answer": "A",
+    "explanation": "While one core holds the lock, another core spins until it is released. If the lock is held briefly, spinning is cheaper than two context switches. On a single CPU, or with long critical sections, spinning only wastes CPU time."
+  },
+  {
+    "id": "E252-Q10",
+    "exam": 252,
+    "no": 10,
+    "chapter": "8",
+    "level": "Application",
+    "question": "Memory uses fixed partitions of size 20 KB, 30 KB and 50 KB. Three processes of 18 KB, 28 KB and 45 KB are loaded, each into the partition that fits it. How much total internal fragmentation is there?",
+    "options": [
+      "9 KB",
+      "0 KB",
+      "12 KB",
+      "4 KB"
+    ],
+    "answer": "A",
+    "explanation": "18 → 20 (2 KB wasted), 28 → 30 (2 KB), 45 → 50 (5 KB). Total internal fragmentation = 2 + 2 + 5 = 9 KB."
+  },
+  {
+    "id": "E252-Q11",
+    "exam": 252,
+    "no": 11,
+    "chapter": "9",
+    "level": "Application",
+    "question": "Reference string: 0, 2, 1, 6, 4, 0, 1, 0, 3, 1, 2, 1, with 3 frames initially empty. The numbers of page faults with FIFO, LRU and OPT are respectively:",
+    "options": [
+      "9, 7, 7",
+      "11, 9, 7",
+      "9, 9, 7",
+      "13, 11, 9"
+    ],
+    "answer": "C",
+    "explanation": "FIFO: [0,2,1] → [6,2,1] → [6,4,1] → [6,4,0] → [1,4,0] → [1,3,0] → [1,3,2] = 9. LRU goes through the same frames = 9. OPT: [0,2,1] → [0,6,1] → [0,4,1] → [0,3,1] → [2,3,1] = 7. Note: the OPT simulation in the draft was left unfinished."
+  },
+  {
+    "id": "E252-Q12",
+    "exam": 252,
+    "no": 12,
+    "chapter": "10B",
+    "level": "Comprehension",
+    "question": "Which file-allocation method is most affected by external fragmentation?",
+    "options": [
+      "Contiguous allocation",
+      "Indexed allocation",
+      "FAT (linked with a table)",
+      "Linked allocation"
+    ],
+    "answer": "A",
+    "explanation": "Contiguous allocation needs one run of adjacent free blocks, so free space breaks into holes that are too small. Linked and indexed allocation can use any free block, so they have no external fragmentation. Note: the draft answered “Linked”, but linked allocation has no external fragmentation."
+  },
+  {
+    "id": "E252-Q13",
+    "exam": 252,
+    "no": 13,
+    "chapter": "10B",
+    "level": "Application",
+    "question": "A file occupies the blocks [2, 3, 5, 7, 8, 12, 13, 14, 15, 19]. Which allocation method can store it without fragmentation problems, and why?",
+    "options": [
+      "Contiguous allocation, because the block numbers are increasing",
+      "Indexed allocation: an index block lists the scattered blocks, so any free block can be used (no external fragmentation) and direct access is still possible",
+      "Contiguous allocation, because it never causes fragmentation",
+      "No method can, because the blocks are not adjacent"
+    ],
+    "answer": "B",
+    "explanation": "The blocks are not adjacent, so contiguous allocation is impossible. Non-contiguous methods (linked, indexed) use any free block; indexed allocation additionally supports direct access through the index block."
+  },
+  {
+    "id": "E252-Q14",
+    "exam": 252,
+    "no": 14,
+    "chapter": "10B",
+    "level": "Advanced application",
+    "question": "A disk with blocks 0–50 (block size 8 bytes) uses contiguous allocation:",
+    "table": {
+      "head": [
+        "File",
+        "Start block",
+        "Length"
+      ],
+      "rows": [
+        [
+          "toto",
+          "5",
+          "12"
+        ],
+        [
+          "tata",
+          "20",
+          "5"
+        ],
+        [
+          "titi",
+          "41",
+          "8"
+        ],
+        [
+          "tete",
+          "30",
+          "2"
+        ]
+      ]
+    },
+    "ask": "How many blocks are free, and can a new file of 10 blocks be allocated?",
+    "options": [
+      "24 free blocks; no, because the largest run of free blocks is only 9 (blocks 32–40)",
+      "27 free blocks; yes, using blocks 32–41",
+      "22 free blocks; no, because the disk is full",
+      "24 free blocks; yes, because 24 ≥ 10"
+    ],
+    "answer": "A",
+    "explanation": "Used: toto 5–16, tata 20–24, tete 30–31, titi 41–48 → 27 blocks; free = 51 − 27 = 24. The free runs are 0–4 (5), 17–19 (3), 25–29 (5), 32–40 (9), 49–50 (2). The largest is 9 blocks, so a 10-block file does not fit, even though total free space is enough: external fragmentation. Note: the original question text was not fully on the scratch paper; this question was rebuilt from the table."
   }
 ]
 

@@ -147,6 +147,10 @@ const subjects = [
           { title: "Mock Exam 04 · Mã đề 104 (50 câu · 90 phút · có đáp án & lời giải)", file: "/pdfs/mock-exam/OS_Mock_Exam_4_English.pdf" },
           { title: "Mock Exam 05 · Mã đề 105 (50 câu · 90 phút · có đáp án & lời giải)", file: "/pdfs/mock-exam/OS_Mock_Exam_5_English.pdf" },
           { title: "Mock Exam 06 · Mã đề 106 (50 câu · 90 phút · có đáp án & lời giải)", file: "/pdfs/mock-exam/OS_Mock_Exam_6_English.pdf" },
+          { title: "Mock Exam 07 · Mã đề 107 (50 câu · 90 phút · có đáp án & lời giải)", file: "/pdfs/mock-exam/OS_Mock_Exam_7_English.pdf" },
+          { title: "Mock Exam 08 · Mã đề 108 (50 câu · 90 phút · có đáp án & lời giải)", file: "/pdfs/mock-exam/OS_Mock_Exam_8_English.pdf" },
+          { title: "Đề 252 - những câu chưa có trong đề thi các năm trước (14 câu · có đáp án & lời giải)", file: "/pdfs/mock-exam/OS_Exam_252_Reconstructed.pdf" },
+          { title: "Cheatsheet Hệ Điều Hành CO2017 (4 trang · Chương 1–10 · 17 dạng bài tính)", file: "/pdfs/mock-exam/Cheatsheet_HDH_CO2017.pdf" },
         ],
       },
 
@@ -602,7 +606,7 @@ export default function App() {
         {/* LAST UPDATED */}
         <div className="text-center mb-5">
           <p className="text-plum-soft text-sm font-medium tracking-wide">
-            Last Updated: 12/12/2026 • 08:42:14 (Bộ 6 Đề thi thử cuối kì 261 + Mock Exam tự động 300 câu added)
+            Last Updated: 15/12/2026 • 13:34:22 (Đề thi thử 07, 08 + Đề 252 + Cheatsheet 4 trang added, Mock Exam updated)
           </p>
         </div>
 
@@ -713,7 +717,7 @@ export default function App() {
                     {comingSoon
                       ? "Đang chuẩn bị, quay lại sau nhé"
                       : quiz.type === "pdf"
-                        ? `${quiz.documents.length} file${quiz.documents.length > 1 ? "s" : ""}${quiz.autoExam ? " · Mock Exam tự động 300 câu" : ""}`
+                        ? `${quiz.documents.length} file${quiz.documents.length > 1 ? "s" : ""}${quiz.autoExam ? " · Mock Exam tự động 414 câu" : ""}`
                             : quiz.type === "video"
                               ? `${quiz.documents.length} video${quiz.documents.length > 1 ? "s" : ""}`
                             : quiz.type === "course"
@@ -778,7 +782,7 @@ export default function App() {
                   </div>
                   <div className="flex-1">
                     <span className="block font-[var(--font-display)] text-xl sm:text-2xl font-bold text-sunflower-deep leading-tight">
-                      Mock Exam tự động · 300 câu
+                      Mock Exam tự động · 414 câu
                     </span>
                     <span className="block text-sm sm:text-base text-plum-soft">
                       Ra đề ngẫu nhiên, xáo câu & đáp án mỗi lần làm, nộp bài chấm điểm ngay kèm lời giải

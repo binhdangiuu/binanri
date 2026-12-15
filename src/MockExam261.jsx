@@ -73,12 +73,37 @@ const Rich = ({ text }) => {
   return parts.map((p, i) => (p.startsWith("^") ? <sup key={i}>{p.slice(1)}</sup> : <span key={i}>{p}</span>))
 }
 
-// Đề chuẩn: mỗi vị trí câu 1..50 bốc ngẫu nhiên 1 trong 6 đề -> đúng cấu trúc đề thật
+// Đề chuẩn: mỗi vị trí câu 1..50 bốc ngẫu nhiên 1 trong 9 đề -> đúng cấu trúc đề thật
+// Đề 1–8 có đủ 50 vị trí; 14 câu của Đề 252 được gắn vào các vị trí cùng chương để bốc chung như một đề bình thường
+const STANDARD_EXAMS = [1, 2, 3, 4, 5, 6, 7, 8]
+const BANK_SIZE = bank.length
+const POS_CHAPTER = {}
+for (let no = 1; no <= 50; no++) {
+  const count = {}
+  STANDARD_EXAMS.forEach((e) => {
+    const q = BY_ID[`E${e}-Q${no}`]
+    if (q) count[q.chapter] = (count[q.chapter] || 0) + 1
+  })
+  POS_CHAPTER[no] = count
+}
+const EXTRA_BY_POS = {}
+bank
+  .filter((q) => !STANDARD_EXAMS.includes(q.exam))
+  .forEach((q) => {
+    let best = null
+    for (let no = 1; no <= 50; no++) {
+      const hits = POS_CHAPTER[no][q.chapter] || 0
+      if (!hits) continue
+      const load = (EXTRA_BY_POS[no] || []).length
+      if (!best || load < best.load || (load === best.load && hits > best.hits)) best = { no, load, hits }
+    }
+    if (best) (EXTRA_BY_POS[best.no] = EXTRA_BY_POS[best.no] || []).push(q.id)
+  })
 const buildStandardIds = () => {
   const ids = []
   for (let no = 1; no <= 50; no++) {
-    const exam = 1 + Math.floor(Math.random() * 6)
-    ids.push(`E${exam}-Q${no}`)
+    const pool = STANDARD_EXAMS.map((e) => `E${e}-Q${no}`).filter((id) => BY_ID[id]).concat(EXTRA_BY_POS[no] || [])
+    ids.push(pool[Math.floor(Math.random() * pool.length)])
   }
   return shuffle(ids)
 }
@@ -118,7 +143,7 @@ const makeAttempt = ({ mode, ids, shuffleOptions, practice, timed }) => ({
 const MODE_LABEL = {
   standard: "Đề chuẩn 50 câu",
   custom: "Đề tự chọn",
-  all: "Đại chiến 300 câu",
+  all: `Đại chiến ${BANK_SIZE} câu`,
   retry: "Làm lại câu sai",
 }
 
@@ -328,9 +353,9 @@ export default function MockExam261({ onBack }) {
   // ====== MÀN HÌNH CÀI ĐẶT ======
   if (view === "setup") {
     const modes = [
-      { id: "standard", icon: "🎀", title: "Đề chuẩn", sub: "50 câu · 90 phút", desc: "Mỗi vị trí câu bốc ngẫu nhiên 1 trong 6 đề, đúng cấu trúc đề thật (đủ 11 chương)." },
+      { id: "standard", icon: "🎀", title: "Đề chuẩn", sub: "50 câu · 90 phút", desc: "Mỗi vị trí câu bốc ngẫu nhiên 1 trong 9 đề (gồm cả Đề 252), đúng cấu trúc đề thật (đủ 11 chương)." },
       { id: "custom", icon: "🪄", title: "Đề tự chọn", sub: "Chọn chương & số câu", desc: "Ôn trọng tâm những chương cậu còn yếu, số câu chia đều theo chương." },
-      { id: "all", icon: "💎", title: "Đại chiến 300 câu", sub: "Toàn bộ ngân hàng", desc: "Cả 300 câu xáo trộn, không giới hạn thời gian, làm dở lúc nào cũng tiếp được." },
+      { id: "all", icon: "💎", title: `Đại chiến ${BANK_SIZE} câu`, sub: "Toàn bộ ngân hàng", desc: `Cả ${BANK_SIZE} câu xáo trộn, không giới hạn thời gian, làm dở lúc nào cũng tiếp được.` },
     ]
     return (
       <div className="animate-fade-in me-root">
@@ -358,12 +383,12 @@ export default function MockExam261({ onBack }) {
           <p className="me-eyebrow">Hệ điều hành · CO2017 · HK261</p>
           <h1 className="me-hero-title">Mock Exam tự động</h1>
           <p className="me-hero-sub">
-            Ngân hàng 300 câu gộp từ 6 đề thi thử. Mỗi lần bấm là một đề mới: thứ tự câu và đáp án đều được xáo lại, nộp bài là có điểm ngay kèm lời giải.
+            Ngân hàng {BANK_SIZE} câu gộp từ 8 đề thi thử và Đề 252 (những câu chưa có trong đề thi các năm trước). Mỗi lần bấm là một đề mới: thứ tự câu và đáp án đều được xáo lại, nộp bài là có điểm ngay kèm lời giải.
           </p>
           <div className="me-stats">
-            <div><b>300</b><span>câu hỏi</span></div>
+            <div><b>{BANK_SIZE}</b><span>câu hỏi</span></div>
             <div><b>11</b><span>chương</span></div>
-            <div><b>6</b><span>đề gốc</span></div>
+            <div><b>9</b><span>đề gốc</span></div>
           </div>
           <span className="me-hero-bubble me-hb1" aria-hidden="true" />
           <span className="me-hero-bubble me-hb2" aria-hidden="true" />
