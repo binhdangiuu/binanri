@@ -15,6 +15,9 @@ import BubbleNote from "./BubbleNote"
 import cpu from "./data/cpu"
 import storage from "./data/storage"
 import MockExam261 from "./MockExam261"
+import MockExamCSDL from "./MockExamCSDL"
+import dbMockExams from "./data/db-mock-261-exams"
+import dbMockBank from "./data/db-mock-261-bank"
 const subjects = [
 
   {
@@ -139,7 +142,10 @@ const subjects = [
         id: "mock-exam",
         title: "Đề thi thử cuối kì 261",
         type: "pdf",
-        autoExam: true,
+        autoExam: "os",
+        autoExamTitle: "Mock Exam tự động · 478 câu",
+        autoExamDesc: "Ra đề ngẫu nhiên, xáo câu & đáp án mỗi lần làm, nộp bài chấm điểm ngay kèm lời giải",
+        autoExamCount: "Mock Exam tự động 478 câu",
         documents: [
           { title: "Mock Exam 01 · Mã đề 101 (50 câu · 90 phút · có đáp án & lời giải)", file: "/pdfs/mock-exam/OS_Mock_Exam_1_English.pdf" },
           { title: "Mock Exam 02 · Mã đề 102 (50 câu · 90 phút · có đáp án & lời giải)", file: "/pdfs/mock-exam/OS_Mock_Exam_2_English.pdf" },
@@ -331,6 +337,58 @@ const subjects = [
     ]
   },
 
+  {
+    id: "Cơ sở dữ liệu",
+
+    quizzes: [
+
+      {
+        id: "csdl-camnang",
+        title: "Cẩm nang ôn thi",
+        type: "pdf",
+        documents: [
+          { title: "Chương 1 · Khái niệm & kiến trúc hệ CSDL", file: "/pdfs/csdl/CamNang_C1_Khai_niem_va_kien_truc.pdf" },
+          { title: "Chương 2 · Mô hình ER (ERD)", file: "/pdfs/csdl/CamNang_C2_ERD.pdf" },
+          { title: "Chương 3 · Mô hình ER mở rộng (EERD)", file: "/pdfs/csdl/CamNang_C3_EERD.pdf" },
+          { title: "Chương 4 · Mô hình quan hệ & ánh xạ ER → quan hệ", file: "/pdfs/csdl/CamNang_C4_Quan_he_va_anh_xa.pdf" },
+          { title: "Chương 5 · Đại số quan hệ", file: "/pdfs/csdl/CamNang_C5_Dai_so_quan_he.pdf" },
+          { title: "Chương 6 · SQL", file: "/pdfs/csdl/CamNang_C6_SQL.pdf" },
+          { title: "Chương 7 · Phụ thuộc hàm & chuẩn hóa", file: "/pdfs/csdl/CamNang_C7_Phu_thuoc_ham_va_chuan_hoa.pdf" },
+          { title: "Chương 8 · Lưu trữ & chỉ mục", file: "/pdfs/csdl/CamNang_C8_Luu_tru_va_chi_muc.pdf" },
+          { title: "Chương 9 · Bảo mật CSDL", file: "/pdfs/csdl/CamNang_C9_Bao_mat_CSDL.pdf" },
+        ],
+      },
+
+      {
+        id: "csdl-mock-exam",
+        title: "Đề luyện thi 261",
+        type: "pdf",
+        autoExam: "csdl",
+        autoExamTitle: `Mock Exam tự động · ${dbMockExams.length} + ${dbMockBank.length} câu`,
+        autoExamDesc: `Hai nguồn tách riêng: A · 9 đề luyện thi (${dbMockExams.length} câu) và B · Ngân hàng câu hỏi (${dbMockBank.length} câu). Ra đề theo ma trận HK261, xáo câu & đáp án, chấm điểm ngay kèm lời giải`,
+        autoExamCount: `Mock Exam tự động ${dbMockExams.length} + ${dbMockBank.length} câu`,
+        documents: [
+          { title: "Đề luyện thi 01 (50 câu · 90 phút · đúng ma trận HK261 · có đáp án & lời giải)", file: "/pdfs/csdl/DB_Mock_Exam_1.pdf" },
+          { title: "Đề luyện thi 02 (50 câu · 90 phút · đúng ma trận HK261 · có đáp án & lời giải)", file: "/pdfs/csdl/DB_Mock_Exam_2.pdf" },
+          { title: "Đề luyện thi 03 (50 câu · 90 phút · đúng ma trận HK261 · có đáp án & lời giải)", file: "/pdfs/csdl/DB_Mock_Exam_3.pdf" },
+          { title: "Đề luyện thi 04 (50 câu · 90 phút · đúng ma trận HK261 · có đáp án & lời giải)", file: "/pdfs/csdl/DB_Mock_Exam_4.pdf" },
+          { title: "Đề luyện thi 05 (50 câu · 90 phút · đúng ma trận HK261 · có đáp án & lời giải)", file: "/pdfs/csdl/DB_Mock_Exam_5.pdf" },
+          { title: "Đề luyện thi 06 (50 câu · 90 phút · đúng ma trận HK261 · có đáp án & lời giải)", file: "/pdfs/csdl/DB_Mock_Exam_6.pdf" },
+          { title: "Đề bổ sung 07 (52 câu · phủ phần còn lại của Ngân hàng · có đáp án & lời giải)", file: "/pdfs/csdl/DB_Mock_Exam_7.pdf" },
+          { title: "Đề bổ sung 08 (52 câu · phủ phần còn lại của Ngân hàng · có đáp án & lời giải)", file: "/pdfs/csdl/DB_Mock_Exam_8.pdf" },
+          { title: "Đề bổ sung 09 (53 câu · phủ phần còn lại của Ngân hàng · có đáp án & lời giải)", file: "/pdfs/csdl/DB_Mock_Exam_9.pdf" },
+          { title: "Ngân hàng câu hỏi · Chương 1 – Khái niệm & kiến trúc (50 câu)", file: "/pdfs/csdl/NganHang_C1_Concepts.pdf" },
+          { title: "Ngân hàng câu hỏi · Chương 2 – ER/EER & ánh xạ (99 câu)", file: "/pdfs/csdl/NganHang_C2_ER.pdf" },
+          { title: "Ngân hàng câu hỏi · Chương 3 – Đại số quan hệ (79 câu)", file: "/pdfs/csdl/NganHang_C3_Algebra.pdf" },
+          { title: "Ngân hàng câu hỏi · Chương 4 – SQL (149 câu)", file: "/pdfs/csdl/NganHang_C4_SQL.pdf" },
+          { title: "Ngân hàng câu hỏi · Chương 5 – Phụ thuộc hàm & chuẩn hóa (70 câu)", file: "/pdfs/csdl/NganHang_C5_Normalization.pdf" },
+          { title: "Ngân hàng câu hỏi · Chương 6 – Lưu trữ & chỉ mục (80 câu)", file: "/pdfs/csdl/NganHang_C6_Storage.pdf" },
+          { title: "Ngân hàng câu hỏi · Chương 7 – Bảo mật (60 câu)", file: "/pdfs/csdl/NganHang_C7_Security.pdf" },
+        ],
+      },
+
+    ]
+  },
 
 ]
 
@@ -607,7 +665,7 @@ export default function App() {
         {/* LAST UPDATED */}
         <div className="text-center mb-5">
           <p className="text-plum-soft text-sm font-medium tracking-wide">
-            Last Updated: 15/12/2026 • 14:14:22 (Đề thi thử 07, 08 + Đề HK251 + Đề 252 + Cheatsheet 4 trang added · Mock Exam tự động 478 câu updated)
+            Last Updated: 16/12/2026 • 12:45:00 (Môn Cơ sở dữ liệu added: Cẩm nang ôn thi 9 chương + Đề luyện thi 261 · Mock Exam tự động 2 nguồn: 9 đề 457 câu & Ngân hàng 587 câu)
           </p>
         </div>
 
@@ -718,7 +776,7 @@ export default function App() {
                     {comingSoon
                       ? "Đang chuẩn bị, quay lại sau nhé"
                       : quiz.type === "pdf"
-                        ? `${quiz.documents.length} file${quiz.documents.length > 1 ? "s" : ""}${quiz.autoExam ? " · Mock Exam tự động 478 câu" : ""}`
+                        ? `${quiz.documents.length} file${quiz.documents.length > 1 ? "s" : ""}${quiz.autoExam ? ` · ${quiz.autoExamCount}` : ""}`
                             : quiz.type === "video"
                               ? `${quiz.documents.length} video${quiz.documents.length > 1 ? "s" : ""}`
                             : quiz.type === "course"
@@ -783,10 +841,10 @@ export default function App() {
                   </div>
                   <div className="flex-1">
                     <span className="block font-[var(--font-display)] text-xl sm:text-2xl font-bold text-sunflower-deep leading-tight">
-                      Mock Exam tự động · 478 câu
+                      {selectedQuiz.autoExamTitle}
                     </span>
                     <span className="block text-sm sm:text-base text-plum-soft">
-                      Ra đề ngẫu nhiên, xáo câu & đáp án mỗi lần làm, nộp bài chấm điểm ngay kèm lời giải
+                      {selectedQuiz.autoExamDesc}
                     </span>
                   </div>
                   <span className="hidden sm:inline text-sunflower-deep font-bold text-xl transition group-hover:translate-x-1">→</span>
@@ -817,7 +875,10 @@ export default function App() {
         )}
 
         {/* MOCK EXAM TỰ ĐỘNG */}
-        {screen === "auto-exam" && (
+        {screen === "auto-exam" && selectedQuiz?.autoExam === "csdl" && (
+          <MockExamCSDL onBack={() => setScreen("pdf-list")} />
+        )}
+        {screen === "auto-exam" && selectedQuiz?.autoExam !== "csdl" && (
           <MockExam261 onBack={() => setScreen("pdf-list")} />
         )}
 
