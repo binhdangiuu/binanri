@@ -16,6 +16,8 @@ import cpu from "./data/cpu"
 import storage from "./data/storage"
 import MockExam261 from "./MockExam261"
 import MockExamCSDL from "./MockExamCSDL"
+import MockExamMKT from "./MockExamMKT"
+import mktMock from "./data/mkt-mock-261"
 import dbMockExams from "./data/db-mock-261-exams"
 import dbMockBank from "./data/db-mock-261-bank"
 const subjects = [
@@ -390,6 +392,32 @@ const subjects = [
     ]
   },
 
+  {
+    id: "Nguyên lý Marketing",
+
+    quizzes: [
+
+      {
+        id: "mkt-mock-exam",
+        title: "Đề thi thử cuối kì IM1019",
+        type: "pdf",
+        autoExam: "mkt",
+        autoExamTitle: `Mock Exam tự động · ${mktMock.length} câu · Tiếng Việt / Tiếng Anh`,
+        autoExamDesc: "Chọn làm bằng Tiếng Việt hoặc Tiếng Anh (cùng câu hỏi, cùng đáp án). Ra đề 60 câu · 70 phút đúng cấu trúc đề, xáo câu & đáp án, chấm điểm ngay kèm lời giải",
+        autoExamCount: `Mock Exam tự động ${mktMock.length} câu (VI/EN)`,
+        documents: [
+          { title: "Exam 01 (60 câu · 70 phút · tiếng Anh · có đáp án & lời giải)", file: "/pdfs/marketing/IM1019_Exam_1_English.pdf" },
+          { title: "Exam 02 (60 câu · 70 phút · tiếng Anh · có đáp án & lời giải)", file: "/pdfs/marketing/IM1019_Exam_2_English.pdf" },
+          { title: "Exam 03 (60 câu · 70 phút · tiếng Anh · có đáp án & lời giải)", file: "/pdfs/marketing/IM1019_Exam_3_English.pdf" },
+          { title: "Exam 04 (60 câu · 70 phút · tiếng Anh · có đáp án & lời giải)", file: "/pdfs/marketing/IM1019_Exam_4_English.pdf" },
+          { title: "Exam 05 (60 câu · 70 phút · tiếng Anh · có đáp án & lời giải)", file: "/pdfs/marketing/IM1019_Exam_5_English.pdf" },
+          { title: "Exam 06 · câu bẫy & tình huống khó (40 câu · 45 phút · tiếng Anh · có đáp án & lời giải)", file: "/pdfs/marketing/IM1019_Exam_6_English.pdf" },
+        ],
+      },
+
+    ]
+  },
+
 ]
 
 export default function App() {
@@ -665,7 +693,7 @@ export default function App() {
         {/* LAST UPDATED */}
         <div className="text-center mb-5">
           <p className="text-plum-soft text-sm font-medium tracking-wide">
-            Last Updated: 16/12/2026 • 12:45:00 (Môn Cơ sở dữ liệu added: Cẩm nang ôn thi 9 chương + Đề luyện thi 261 · Mock Exam tự động 2 nguồn: 9 đề 457 câu & Ngân hàng 587 câu)
+            Last Updated: 19/12/2026 • 12:04:15 (Marketing added: 6 đề thi thử IM1019 · Mock Exam tự động 340 câu song ngữ Tiếng Việt / Tiếng Anh)
           </p>
         </div>
 
@@ -878,7 +906,10 @@ export default function App() {
         {screen === "auto-exam" && selectedQuiz?.autoExam === "csdl" && (
           <MockExamCSDL onBack={() => setScreen("pdf-list")} />
         )}
-        {screen === "auto-exam" && selectedQuiz?.autoExam !== "csdl" && (
+        {screen === "auto-exam" && selectedQuiz?.autoExam === "mkt" && (
+          <MockExamMKT onBack={() => setScreen("pdf-list")} />
+        )}
+        {screen === "auto-exam" && selectedQuiz?.autoExam !== "csdl" && selectedQuiz?.autoExam !== "mkt" && (
           <MockExam261 onBack={() => setScreen("pdf-list")} />
         )}
 

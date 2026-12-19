@@ -24,6 +24,13 @@ const writeJSON = (key, value) => {
   }
 }
 
+// 108 -> "1 phút 48 giây", 70 -> "1 phút 10 giây"
+const formatPerQ = (sec) => {
+  const m = Math.floor(sec / 60)
+  const r = sec % 60
+  return [m ? `${m} phút` : "", r ? `${r} giây` : ""].filter(Boolean).join(" ")
+}
+
 const formatClock = (sec) => {
   const s = Math.max(0, Math.floor(sec))
   const h = Math.floor(s / 3600)
@@ -63,7 +70,7 @@ const relabel = (text, perm) => {
 
 
 
-const makeAttempt = ({ source, mode, ids, shuffleOptions, practice, timed }) => ({
+const makeAttempt = ({ source, mode, ids, shuffleOptions, practice, timed, spq = SECONDS_PER_QUESTION }) => ({
   source,
   mode,
   items: ids.map((id) => ({ id, perm: shuffleOptions ? shuffle([0, 1, 2, 3]) : [0, 1, 2, 3] })),
@@ -72,7 +79,7 @@ const makeAttempt = ({ source, mode, ids, shuffleOptions, practice, timed }) => 
   current: 0,
   practice,
   startedAt: Date.now(),
-  durationSec: timed ? ids.length * SECONDS_PER_QUESTION : null,
+  durationSec: timed ? ids.length * spq : null,
   finishedAt: null,
 })
 
@@ -145,7 +152,9 @@ const Explanation = ({ q, perm }) => {
 // ====== Component chính ======
 export default function MockExam({ onBack, config }) {
   const { chapters: CHAPTERS, sources: SOURCES, attemptKey: ATTEMPT_KEY, historyKey: HISTORY_KEY } = config
-  const chapterName = (id) => CHAPTERS.find((c) => c.id === id)?.name || ""
+  // Tên chương có thể khác theo nguồn (vd. môn song ngữ): chapter.names[sourceId], mặc định chapter.name
+  const chName = (c, srcId) => (c && (c.names?.[srcId] || c.name)) || ""
+  const chapterName = (id, srcId) => chName(CHAPTERS.find((c) => c.id === id), srcId)
 
   // Tra cứu chung cho mọi nguồn (id câu hỏi không trùng giữa các nguồn)
   const { BY_ID, SRC } = useMemo(() => {
@@ -160,7 +169,9 @@ export default function MockExam({ onBack, config }) {
         byId[q.id] = q
       })
       const orderOf = Object.fromEntries(s.bank.map((q, i) => [q.id, i]))
-      src[s.id] = { ...s, size: s.bank.length, poolByChapter, orderOf, buildStandard: s.makeStandard(s.bank) }
+      const stdSize = s.stdSize || 50
+      const spq = s.secondsPerQuestion || SECONDS_PER_QUESTION
+      src[s.id] = { ...s, size: s.bank.length, poolByChapter, orderOf, buildStandard: s.makeStandard(s.bank), stdSize, spq }
     })
     return { BY_ID: byId, SRC: src }
   }, [SOURCES, CHAPTERS])
@@ -170,7 +181,7 @@ export default function MockExam({ onBack, config }) {
     const s = sourceOf(srcId)
     const prefix = SOURCES.length > 1 ? `${s.short} · ` : ""
     return prefix + ({
-      standard: "Đề chuẩn 50 câu",
+      standard: `Đề chuẩn ${s.stdSize} câu`,
       custom: "Đề tự chọn",
       all: `Đại chiến ${s.size} câu`,
       retry: "Làm lại câu sai",
@@ -255,7 +266,7 @@ export default function MockExam({ onBack, config }) {
     if (!ids.length) return
     if (src.groupShared) ids = groupShared(ids, BY_ID, src.orderOf)
     const useTimer = m === "all" ? false : timed
-    const fresh = makeAttempt({ source: src.id, mode: m, ids, shuffleOptions, practice, timed: useTimer })
+    const fresh = makeAttempt({ source: src.id, mode: m, ids, shuffleOptions, practice, timed: useTimer, spq: src.spq })
     submittedRef.current = false
     attemptRef.current = fresh
     setAttempt(fresh)
@@ -369,7 +380,7 @@ export default function MockExam({ onBack, config }) {
   // ====== MÀN HÌNH CÀI ĐẶT ======
   if (view === "setup") {
     const modes = [
-      { id: "standard", icon: "🎀", title: "Đề chuẩn", sub: "50 câu · 90 phút", desc: source.standardDesc },
+      { id: "standard", icon: "🎀", title: "Đề chuẩn", sub: `${source.stdSize} câu · ${Math.round((source.stdSize * source.spq) / 60)} phút`, desc: source.standardDesc },
       { id: "custom", icon: "🪄", title: "Đề tự chọn", sub: "Chọn chương & số câu", desc: "Ôn trọng tâm những chương cậu còn yếu, số câu chia đều theo chương." },
       { id: "all", icon: "💎", title: `Đại chiến ${source.size} câu`, sub: source.allSub || "Toàn bộ ngân hàng", desc: `Cả ${source.size} câu xáo trộn, không giới hạn thời gian, làm dở lúc nào cũng tiếp được.` },
     ]
@@ -411,7 +422,7 @@ export default function MockExam({ onBack, config }) {
 
         {SOURCES.length > 1 && (
           <>
-            <h2 className="me-section-title">Chọn nguồn câu hỏi</h2>
+            <h2 className="me-section-title">{config.sourceHeading || "Chọn nguồn câu hỏi"}</h2>
             <div className="me-sources">
               {SOURCES.map((s) => (
                 <button
@@ -466,7 +477,7 @@ export default function MockExam({ onBack, config }) {
                     className={`me-chip ${on ? "is-on" : ""}`}
                     onClick={() => setChapters(on ? chapters.filter((x) => x !== c.id) : [...chapters, c.id])}
                   >
-                    <b>Ch {c.id}</b> {c.name} <i>{source.poolByChapter[c.id].length}</i>
+                    <b>Ch {c.id}</b> {chName(c, sourceId)} <i>{source.poolByChapter[c.id].length}</i>
                   </button>
                 )
               })}
@@ -512,8 +523,8 @@ export default function MockExam({ onBack, config }) {
                 <b>Bấm giờ</b>
                 <small>
                   {mode === "standard"
-                    ? "90 phút, hết giờ tự nộp bài"
-                    : `${Math.round((Math.min(count, customPool) * SECONDS_PER_QUESTION) / 60)} phút (1 phút 48 giây mỗi câu như đề thật), hết giờ tự nộp`}
+                    ? `${Math.round((source.stdSize * source.spq) / 60)} phút, hết giờ tự nộp bài`
+                    : `${Math.round((Math.min(count, customPool) * source.spq) / 60)} phút (${formatPerQ(source.spq)} mỗi câu như đề thật), hết giờ tự nộp`}
                 </small>
               </span>
             </label>
@@ -598,7 +609,7 @@ export default function MockExam({ onBack, config }) {
           <div className="me-qcard" key={cur}>
             <div className="me-qhead">
               <span className="me-qnum">Câu {cur + 1}<small>/{total}</small></span>
-              <span className="me-tag">Ch {q.chapter} · {chapterName(q.chapter)}</span>
+              <span className="me-tag">Ch {q.chapter} · {chapterName(q.chapter, attempt.source)}</span>
               {(q.level || q.lo) && <span className="me-tag me-tag-soft">{q.level || q.lo}</span>}
             </div>
 
@@ -750,7 +761,7 @@ export default function MockExam({ onBack, config }) {
               const p = Math.round((b.correct / b.total) * 100)
               return (
                 <div key={c.id} className="me-bar">
-                  <span className="me-bar-name">Ch {c.id} · {c.name}</span>
+                  <span className="me-bar-name">Ch {c.id} · {chName(c, attempt.source)}</span>
                   <span className="me-bar-track"><i style={{ width: `${p}%` }} className={p < 50 ? "is-weak" : ""} /></span>
                   <span className="me-bar-val">{b.correct}/{b.total}</span>
                 </div>
@@ -788,7 +799,7 @@ export default function MockExam({ onBack, config }) {
                   <span className={`me-badge is-${status}`}>
                     {status === "ok" ? "Đúng" : status === "bad" ? "Sai" : "Bỏ trống"}
                   </span>
-                  <span className="me-tag">Ch {rq.chapter} · {chapterName(rq.chapter)}</span>
+                  <span className="me-tag">Ch {rq.chapter} · {chapterName(rq.chapter, attempt.source)}</span>
                   <span className="me-tag me-tag-soft">{attemptSrc.originTag(rq)}</span>
                   {attempt.flags.includes(i) && <span className="me-tag me-tag-soft">🚩</span>}
                 </div>
